@@ -1,0 +1,1624 @@
+[
+  {
+    "id": "gre-01",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Algebra",
+    "difficulty": "Easy",
+    "prompt": "If 3x - 7 = 11, what is the value of x?",
+    "choices": [
+      "4",
+      "6",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "Add 7 to obtain 3x = 18, then divide by 3: x = 6."
+  },
+  {
+    "id": "gre-02",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Ratios",
+    "difficulty": "Easy",
+    "prompt": "A solution contains acid and water in the ratio 2:5. If the solution totals 28 litres, how many litres are acid?",
+    "choices": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "There are 7 equal parts. Each part is 28/7 = 4 litres; acid is 2 × 4 = 8 litres."
+  },
+  {
+    "id": "gre-03",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Percentages",
+    "difficulty": "Medium",
+    "prompt": "A price is increased by 20% and then reduced by 20%. The final price is what percentage of the original?",
+    "choices": [
+      "96%",
+      "100%",
+      "104%",
+      "80%"
+    ],
+    "answer": 0,
+    "explanation": "For original price P, the result is 1.2P × 0.8 = 0.96P, or 96%."
+  },
+  {
+    "id": "gre-04",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Geometry",
+    "difficulty": "Medium",
+    "prompt": "A circle has radius 5. What is its area?",
+    "choices": [
+      "5π",
+      "10π",
+      "20π",
+      "25π"
+    ],
+    "answer": 3,
+    "explanation": "Area = πr² = π × 5² = 25π."
+  },
+  {
+    "id": "gre-05",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Statistics",
+    "difficulty": "Medium",
+    "prompt": "The mean of five numbers is 14. Four numbers are 8, 12, 15 and 17. What is the fifth number?",
+    "choices": [
+      "16",
+      "18",
+      "20",
+      "22"
+    ],
+    "answer": 1,
+    "explanation": "The total is 5 × 14 = 70. The known numbers total 52, so the fifth is 18."
+  },
+  {
+    "id": "gre-06",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Number Properties",
+    "difficulty": "Hard",
+    "prompt": "If n is an integer and n² is divisible by 12, which must be true?",
+    "choices": [
+      "n is divisible by 2 only",
+      "n is divisible by 3 only",
+      "n is divisible by 6",
+      "n is divisible by 12"
+    ],
+    "answer": 2,
+    "explanation": "Divisibility of n² by 4 requires n even; divisibility by 3 requires n divisible by 3. Thus n is divisible by 6."
+  },
+  {
+    "id": "gre-07",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Rates",
+    "difficulty": "Easy",
+    "prompt": "A vehicle travels 150 km in 2.5 hours at a constant speed. What is its average speed?",
+    "choices": [
+      "50 km/h",
+      "55 km/h",
+      "60 km/h",
+      "65 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Average speed = distance/time = 150/2.5 = 60 km/h."
+  },
+  {
+    "id": "gre-08",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Probability",
+    "difficulty": "Medium",
+    "prompt": "A fair six-sided die is rolled once. What is the probability of obtaining a prime number?",
+    "choices": [
+      "1/6",
+      "1/3",
+      "1/2",
+      "2/3"
+    ],
+    "answer": 2,
+    "explanation": "The prime outcomes are 2, 3 and 5: three of six equally likely outcomes, or 1/2."
+  },
+  {
+    "id": "gre-09",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Exponents",
+    "difficulty": "Hard",
+    "prompt": "For positive x, if 2^(x+1) = 32, what is x?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Since 32 = 2⁵, x + 1 = 5 and x = 4."
+  },
+  {
+    "id": "gre-10",
+    "exam": "GRE",
+    "section": "Quantitative Reasoning",
+    "topic": "Coordinate Geometry",
+    "difficulty": "Medium",
+    "prompt": "What is the slope of the line passing through (2, 3) and (6, 11)?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Slope = (11 - 3)/(6 - 2) = 8/4 = 2."
+  },
+  {
+    "id": "gre-11",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Text Completion",
+    "difficulty": "Easy",
+    "prompt": "Although the evidence was initially considered ______, later experiments confirmed that it was reliable.",
+    "choices": [
+      "conclusive",
+      "tentative",
+      "irrelevant",
+      "redundant"
+    ],
+    "answer": 1,
+    "explanation": "Tentative means provisional or uncertain, matching the contrast with later confirmation."
+  },
+  {
+    "id": "gre-12",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Text Completion",
+    "difficulty": "Medium",
+    "prompt": "The biographer avoids ______ praise; instead, she evaluates the subject's achievements with measured criticism.",
+    "choices": [
+      "effusive",
+      "restrained",
+      "qualified",
+      "sparing"
+    ],
+    "answer": 0,
+    "explanation": "Effusive means excessively enthusiastic, the kind of praise the biographer avoids."
+  },
+  {
+    "id": "gre-13",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Reading Comprehension",
+    "difficulty": "Medium",
+    "prompt": "Passage: Some cities have introduced green roofs to reduce heat absorption. Early studies show local cooling benefits, but the magnitude varies with roof design and climate. Which conclusion is best supported?",
+    "choices": [
+      "Green roofs eliminate urban heat islands.",
+      "Their cooling effects depend partly on local conditions.",
+      "All roof designs provide identical benefits.",
+      "Climate has no measurable influence."
+    ],
+    "answer": 1,
+    "explanation": "The passage explicitly says the magnitude varies with roof design and climate."
+  },
+  {
+    "id": "gre-14",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Reading Comprehension",
+    "difficulty": "Easy",
+    "prompt": "Passage: The archive digitised its oldest maps to protect fragile originals while allowing researchers wider access. The primary purpose of digitisation was to:",
+    "choices": [
+      "replace all historians",
+      "reduce access to the maps",
+      "preserve originals and broaden access",
+      "make maps more expensive"
+    ],
+    "answer": 2,
+    "explanation": "Both preservation and wider researcher access are stated purposes."
+  },
+  {
+    "id": "gre-15",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Sentence Equivalence",
+    "difficulty": "Hard",
+    "prompt": "Choose the word that best completes the sentence: The scientist's explanation was so ______ that even specialists disagreed about its meaning.",
+    "choices": [
+      "lucid",
+      "ambiguous",
+      "opaque",
+      "straightforward"
+    ],
+    "answer": 1,
+    "explanation": "Ambiguous means open to multiple interpretations; it fits the stated disagreement."
+  },
+  {
+    "id": "gre-16",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Critical Reasoning",
+    "difficulty": "Medium",
+    "prompt": "A company claims its new training programme increased productivity because output rose after the programme began. Which fact most weakens the claim?",
+    "choices": [
+      "The programme lasted six weeks.",
+      "Output also rose at similar firms that did not use the programme.",
+      "Employees liked the training materials.",
+      "The company measured output weekly."
+    ],
+    "answer": 1,
+    "explanation": "Comparable increases without the programme suggest another factor may explain the rise."
+  },
+  {
+    "id": "gre-17",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Vocabulary in Context",
+    "difficulty": "Easy",
+    "prompt": "In the sentence 'The committee sought to mitigate the impact of delays,' mitigate most nearly means:",
+    "choices": [
+      "intensify",
+      "measure",
+      "reduce",
+      "ignore"
+    ],
+    "answer": 2,
+    "explanation": "To mitigate is to make something less severe or harmful."
+  },
+  {
+    "id": "gre-18",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Reading Comprehension",
+    "difficulty": "Hard",
+    "prompt": "Passage: A historian argues that trade routes spread technologies not simply through direct exchange but also by encouraging migration and imitation. Which statement best captures the argument?",
+    "choices": [
+      "Trade was the sole cause of technological change.",
+      "Technologies spread through several interconnected mechanisms.",
+      "Migration prevented cultural exchange.",
+      "Imitation occurred only within political borders."
+    ],
+    "answer": 1,
+    "explanation": "The passage identifies exchange, migration and imitation as interconnected mechanisms."
+  },
+  {
+    "id": "gre-19",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Critical Reasoning",
+    "difficulty": "Hard",
+    "prompt": "A town plans to add buses because a survey found that 70% of residents would use public transport if service were more frequent. Which assumption is necessary?",
+    "choices": [
+      "Residents never travel by car.",
+      "The survey respondents represent likely users and stated intentions translate into some actual use.",
+      "Buses are cheaper than trains.",
+      "The town has no traffic congestion."
+    ],
+    "answer": 1,
+    "explanation": "The proposal relies on the survey reflecting real demand and translating into use."
+  },
+  {
+    "id": "gre-20",
+    "exam": "GRE",
+    "section": "Verbal Reasoning",
+    "topic": "Text Completion",
+    "difficulty": "Medium",
+    "prompt": "Far from being ______, the review carefully distinguishes strong evidence from speculation.",
+    "choices": [
+      "careless",
+      "scrupulous",
+      "methodical",
+      "precise"
+    ],
+    "answer": 0,
+    "explanation": "The sentence says the review is careful, so 'careless' is the contrasting word."
+  },
+  {
+    "id": "lsat-01",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Strengthen",
+    "difficulty": "Easy",
+    "prompt": "A town's pilot bike-lane network was followed by fewer cycling injuries. The council concludes the lanes improved safety. Which fact most strengthens the conclusion?",
+    "choices": [
+      "Cycling trips increased during the pilot while injuries fell.",
+      "The town also repainted its library.",
+      "The pilot lasted one month.",
+      "Some residents prefer driving.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 0,
+    "explanation": "More cycling exposure alongside fewer injuries is stronger evidence of improved safety."
+  },
+  {
+    "id": "lsat-02",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Weaken",
+    "difficulty": "Medium",
+    "prompt": "A café attributes higher sales to its new advertising campaign because sales rose after launch. Which most weakens the argument?",
+    "choices": [
+      "The campaign used social media.",
+      "A nearby competitor closed at the same time.",
+      "The café extended its opening hours last year.",
+      "The campaign had a memorable slogan.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The competitor's closure offers an alternative explanation for the sales increase."
+  },
+  {
+    "id": "lsat-03",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Necessary Assumption",
+    "difficulty": "Medium",
+    "prompt": "A school will reduce absenteeism by offering breakfast because students who eat breakfast attend more regularly. The plan assumes that:",
+    "choices": [
+      "all students like the same food",
+      "lack of breakfast contributes to some absences and the programme can reach those students",
+      "breakfast is the most important meal",
+      "attendance is unrelated to transport",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The evidence supports the plan only if breakfast access is a relevant cause for at least some absences."
+  },
+  {
+    "id": "lsat-04",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Flaw",
+    "difficulty": "Hard",
+    "prompt": "A report finds that every top-performing department uses weekly meetings. Therefore, weekly meetings cause high performance. The reasoning is flawed because it:",
+    "choices": [
+      "confuses a necessary condition with a sufficient one",
+      "assumes correlation establishes causation",
+      "uses an analogy",
+      "appeals to popularity",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The observation is correlational and does not establish that meetings cause performance."
+  },
+  {
+    "id": "lsat-05",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Inference",
+    "difficulty": "Easy",
+    "prompt": "All registered applicants submitted identification. Some registered applicants submitted portfolios. Which statement must be true?",
+    "choices": [
+      "All applicants submitted portfolios.",
+      "Some portfolio submitters submitted identification.",
+      "No applicant submitted identification.",
+      "All identification submitters submitted portfolios.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The applicants who submitted portfolios are registered applicants, and all registered applicants submitted identification."
+  },
+  {
+    "id": "lsat-06",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Parallel Reasoning",
+    "difficulty": "Hard",
+    "prompt": "Every device that passes the stress test is approved for deployment. Device X was not approved. Which reasoning is parallel?",
+    "choices": [
+      "Every licensed driver passed a test; Mira passed, so she is licensed.",
+      "Every safe bridge meets inspection criteria; this bridge failed inspection, so it is not classified as safe under the rule.",
+      "Some books are expensive; this book is expensive, so it is rare.",
+      "No metal floats; this object floats, so it is not metal.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "It applies the contrapositive of a conditional rule: if approval requires passing, lack of approval implies not passing."
+  },
+  {
+    "id": "lsat-07",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Resolve a Paradox",
+    "difficulty": "Medium",
+    "prompt": "A store lowered prices but total revenue increased. Which fact best explains this?",
+    "choices": [
+      "The store sold substantially more units after the price reduction.",
+      "The store reduced its advertising.",
+      "The store shortened its opening hours.",
+      "The store's rent increased.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 0,
+    "explanation": "A sufficient increase in quantity sold can outweigh a lower price and raise total revenue."
+  },
+  {
+    "id": "lsat-08",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Method of Reasoning",
+    "difficulty": "Medium",
+    "prompt": "An analyst rejects a proposal by showing that its projected savings omit maintenance costs, then recalculates the total cost. The analyst's method is to:",
+    "choices": [
+      "attack the proposal's author",
+      "identify an omitted factor and revise the calculation",
+      "appeal to tradition",
+      "assume the conclusion",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The analyst points out a missing cost component and recalculates."
+  },
+  {
+    "id": "lsat-09",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Strengthen",
+    "difficulty": "Hard",
+    "prompt": "A city argues that converting one traffic lane to bus-only use will shorten bus journeys. Which fact most strengthens the argument?",
+    "choices": [
+      "Buses currently lose substantial time in mixed traffic, and the proposed lane remains continuous through the congested corridor.",
+      "The city has several parks.",
+      "Bus fares have not changed.",
+      "Some commuters work from home.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 0,
+    "explanation": "A continuous dedicated lane directly addresses the identified source of delay."
+  },
+  {
+    "id": "lsat-10",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Inference",
+    "difficulty": "Medium",
+    "prompt": "No laboratory sample stored above 8°C is accepted. Sample K was accepted. Which conclusion follows?",
+    "choices": [
+      "Sample K was stored at or below 8°C.",
+      "Sample K was never stored.",
+      "All samples are accepted.",
+      "The laboratory has no temperature controls.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 0,
+    "explanation": "By contraposition, an accepted sample was not stored above 8°C."
+  },
+  {
+    "id": "lsat-11",
+    "exam": "LSAT",
+    "section": "Reading Comprehension",
+    "topic": "Main Point",
+    "difficulty": "Easy",
+    "prompt": "Passage: Public libraries increasingly lend tools and household equipment. Advocates argue that shared access can reduce household costs and unnecessary purchases, while critics note that maintenance and scheduling require resources. The passage primarily:",
+    "choices": [
+      "argues that libraries should stop lending books",
+      "describes benefits and operational challenges of tool-lending libraries",
+      "claims tool lending is universally profitable",
+      "compares public and private schools",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The passage presents both the potential benefits and practical challenges."
+  },
+  {
+    "id": "lsat-12",
+    "exam": "LSAT",
+    "section": "Reading Comprehension",
+    "topic": "Inference",
+    "difficulty": "Medium",
+    "prompt": "Passage: In a coastal restoration project, native grasses survived storms more consistently than imported ornamental species. Researchers caution that the observation covers only two seasons. Which inference is best supported?",
+    "choices": [
+      "Native grasses will always outperform all imported plants.",
+      "The early results favour native grasses, but longer observation is needed.",
+      "Imported species cannot grow near coasts.",
+      "Storms had no effect on the project.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The evidence is promising but limited to two seasons."
+  },
+  {
+    "id": "lsat-13",
+    "exam": "LSAT",
+    "section": "Reading Comprehension",
+    "topic": "Author's Attitude",
+    "difficulty": "Medium",
+    "prompt": "Passage: Although remote work is often credited with improving flexibility, its effects on collaboration depend on management practices and task type. The author's attitude is best described as:",
+    "choices": [
+      "unconditionally enthusiastic",
+      "strongly hostile",
+      "qualified and analytical",
+      "indifferent to evidence",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 2,
+    "explanation": "The author recognises a benefit but stresses conditions and variation."
+  },
+  {
+    "id": "lsat-14",
+    "exam": "LSAT",
+    "section": "Reading Comprehension",
+    "topic": "Purpose",
+    "difficulty": "Hard",
+    "prompt": "Passage: A study of urban trees reports lower surface temperatures on shaded streets. The authors note that measurements were taken during one summer and do not establish effects on citywide air temperature. The qualification primarily serves to:",
+    "choices": [
+      "dismiss the measurements",
+      "limit the scope of the conclusions",
+      "suggest trees increase heat",
+      "prove all streets are identical",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The caveat prevents readers from extending local surface-temperature results too far."
+  },
+  {
+    "id": "lsat-15",
+    "exam": "LSAT",
+    "section": "Reading Comprehension",
+    "topic": "Structure",
+    "difficulty": "Easy",
+    "prompt": "Passage: First, the article outlines the decline of local wetlands. It then examines causes, including drainage and development, before reviewing restoration projects. The passage is organised by:",
+    "choices": [
+      "chronological biography",
+      "problem, causes and responses",
+      "comparison of two novels",
+      "question and unrelated anecdotes",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "It moves from the problem to its causes and then to responses."
+  },
+  {
+    "id": "sat-01",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Information and Ideas",
+    "difficulty": "Easy",
+    "prompt": "Passage: The observatory's new instrument collects more light than its predecessor, allowing astronomers to detect fainter objects. Which choice best states the central idea?",
+    "choices": [
+      "The new instrument improves the observatory's ability to detect faint objects.",
+      "The old instrument was never used.",
+      "Astronomers no longer need instruments.",
+      "The observatory studies only nearby planets."
+    ],
+    "answer": 0,
+    "explanation": "The passage directly links greater light collection to detecting fainter objects."
+  },
+  {
+    "id": "sat-02",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Standard English Conventions",
+    "difficulty": "Easy",
+    "prompt": "Which choice completes the sentence correctly? 'Neither the manager nor the technicians _____ available yesterday.'",
+    "choices": [
+      "was",
+      "were",
+      "is",
+      "has been"
+    ],
+    "answer": 1,
+    "explanation": "With 'neither...nor,' the verb agrees with the nearer subject, 'technicians,' which is plural."
+  },
+  {
+    "id": "sat-03",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Craft and Structure",
+    "difficulty": "Medium",
+    "prompt": "In the sentence 'The proposal was ambitious, but its implementation proved arduous,' arduous most nearly means:",
+    "choices": [
+      "effortless",
+      "difficult",
+      "brief",
+      "uncertain"
+    ],
+    "answer": 1,
+    "explanation": "Arduous means requiring considerable effort or being difficult."
+  },
+  {
+    "id": "sat-04",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Expression of Ideas",
+    "difficulty": "Medium",
+    "prompt": "A student is revising a report about a community garden. Which sentence best introduces evidence that participation increased?",
+    "choices": [
+      "Gardens can be found in many cities.",
+      "According to the sign-in records, weekly volunteer attendance rose from 18 to 31 people over three months.",
+      "The garden has a green fence.",
+      "Some volunteers prefer mornings."
+    ],
+    "answer": 1,
+    "explanation": "This sentence supplies specific, relevant quantitative evidence."
+  },
+  {
+    "id": "sat-05",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Standard English Conventions",
+    "difficulty": "Hard",
+    "prompt": "Choose the correctly punctuated sentence.",
+    "choices": [
+      "The device, which was designed for field use, weighs less than one kilogram.",
+      "The device which was designed for field use weighs, less than one kilogram.",
+      "The device which, was designed for field use, weighs less than one kilogram.",
+      "The device which was designed for field use, weighs less than one kilogram."
+    ],
+    "answer": 0,
+    "explanation": "The nonessential clause is correctly set off by commas."
+  },
+  {
+    "id": "sat-06",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Algebra",
+    "difficulty": "Easy",
+    "prompt": "If 5x + 4 = 29, what is x?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Subtract 4: 5x = 25. Divide by 5: x = 5."
+  },
+  {
+    "id": "sat-07",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Advanced Math",
+    "difficulty": "Medium",
+    "prompt": "If f(x) = x² - 3x, what is f(4)?",
+    "choices": [
+      "2",
+      "4",
+      "8",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "f(4) = 4² - 3(4) = 16 - 12 = 4."
+  },
+  {
+    "id": "sat-08",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Problem-Solving and Data Analysis",
+    "difficulty": "Medium",
+    "prompt": "A jacket priced at $80 is discounted by 15%. What is the sale price?",
+    "choices": [
+      "$60",
+      "$66",
+      "$68",
+      "$72"
+    ],
+    "answer": 2,
+    "explanation": "15% of $80 is $12; $80 - $12 = $68."
+  },
+  {
+    "id": "sat-09",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Geometry and Trigonometry",
+    "difficulty": "Easy",
+    "prompt": "A right triangle has legs of lengths 6 and 8. What is the hypotenuse?",
+    "choices": [
+      "9",
+      "10",
+      "12",
+      "14"
+    ],
+    "answer": 1,
+    "explanation": "By the Pythagorean theorem, c = √(6² + 8²) = √100 = 10."
+  },
+  {
+    "id": "sat-10",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Algebra",
+    "difficulty": "Hard",
+    "prompt": "The system x + y = 11 and 2x - y = 7 has what value of x?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "Adding the equations gives 3x = 18, so x = 6."
+  },
+  {
+    "id": "sat-11",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Functions",
+    "difficulty": "Medium",
+    "prompt": "A linear function has slope 3 and passes through (2, 7). What is its y-intercept?",
+    "choices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Using y = 3x + b: 7 = 6 + b, so b = 1."
+  },
+  {
+    "id": "sat-12",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Statistics",
+    "difficulty": "Medium",
+    "prompt": "The data set is 4, 6, 6, 8, 11. What is the median?",
+    "choices": [
+      "6",
+      "7",
+      "8",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "The ordered middle value is 6."
+  },
+  {
+    "id": "sat-13",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Probability",
+    "difficulty": "Hard",
+    "prompt": "A bag contains 3 red and 2 blue counters. Two counters are drawn without replacement. What is the probability both are red?",
+    "choices": [
+      "1/5",
+      "3/10",
+      "2/5",
+      "3/5"
+    ],
+    "answer": 1,
+    "explanation": "P = (3/5) × (2/4) = 6/20 = 3/10."
+  },
+  {
+    "id": "sat-14",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Advanced Math",
+    "difficulty": "Hard",
+    "prompt": "For x² - 7x + 10 = 0, what is the larger solution?",
+    "choices": [
+      "2",
+      "5",
+      "7",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "Factor: (x - 2)(x - 5) = 0, so the larger solution is 5."
+  },
+  {
+    "id": "sat-15",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Geometry",
+    "difficulty": "Medium",
+    "prompt": "A cylinder has radius 3 cm and height 4 cm. What is its volume?",
+    "choices": [
+      "12π cm³",
+      "24π cm³",
+      "36π cm³",
+      "48π cm³"
+    ],
+    "answer": 2,
+    "explanation": "V = πr²h = π × 9 × 4 = 36π cm³."
+  },
+  {
+    "id": "act-01",
+    "exam": "ACT",
+    "section": "English",
+    "topic": "Conventions of Standard English",
+    "difficulty": "Easy",
+    "prompt": "Choose the sentence with correct subject-verb agreement.",
+    "choices": [
+      "The list of items are on the desk.",
+      "The list of items is on the desk.",
+      "The list of items were on the desk.",
+      "The list of items have been on the desk."
+    ],
+    "answer": 1,
+    "explanation": "The subject is singular 'list'; the intervening phrase does not change agreement."
+  },
+  {
+    "id": "act-02",
+    "exam": "ACT",
+    "section": "English",
+    "topic": "Production of Writing",
+    "difficulty": "Medium",
+    "prompt": "A paragraph explains how a town reduced water use. Which sentence best supports the paragraph with evidence?",
+    "choices": [
+      "Water is important to many people.",
+      "After installing low-flow fixtures, the town's measured water use fell by 12% in one year.",
+      "The town also has a public library.",
+      "Some residents enjoy gardening."
+    ],
+    "answer": 1,
+    "explanation": "The sentence provides directly relevant evidence for the claim."
+  },
+  {
+    "id": "act-03",
+    "exam": "ACT",
+    "section": "English",
+    "topic": "Knowledge of Language",
+    "difficulty": "Medium",
+    "prompt": "Which revision is most concise without changing the meaning? 'Due to the fact that the road was icy, the match was postponed.'",
+    "choices": [
+      "In view of the fact that the road was icy, the match was postponed.",
+      "Because the road was icy, the match was postponed.",
+      "The match was postponed for the reason that the road was icy.",
+      "The road was icy, which was the reason for the postponement of the match."
+    ],
+    "answer": 1,
+    "explanation": "'Because' expresses the causal relationship concisely."
+  },
+  {
+    "id": "act-04",
+    "exam": "ACT",
+    "section": "English",
+    "topic": "Punctuation",
+    "difficulty": "Hard",
+    "prompt": "Which choice correctly punctuates the sentence?",
+    "choices": [
+      "The engineer reviewed the drawings, however the contractor had already begun work.",
+      "The engineer reviewed the drawings; however, the contractor had already begun work.",
+      "The engineer reviewed the drawings however; the contractor had already begun work.",
+      "The engineer reviewed, the drawings; however the contractor had already begun work."
+    ],
+    "answer": 1,
+    "explanation": "A semicolon joins the independent clauses; a comma follows the conjunctive adverb 'however'."
+  },
+  {
+    "id": "act-05",
+    "exam": "ACT",
+    "section": "Mathematics",
+    "topic": "Algebra",
+    "difficulty": "Easy",
+    "prompt": "Solve 4x - 9 = 15.",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "Add 9 to get 4x = 24; divide by 4 to obtain x = 6."
+  },
+  {
+    "id": "act-06",
+    "exam": "ACT",
+    "section": "Mathematics",
+    "topic": "Geometry",
+    "difficulty": "Medium",
+    "prompt": "A rectangle has perimeter 30 cm and length 9 cm. What is its width?",
+    "choices": [
+      "4 cm",
+      "5 cm",
+      "6 cm",
+      "7 cm"
+    ],
+    "answer": 2,
+    "explanation": "2(L + W) = 30, so L + W = 15 and W = 6 cm."
+  },
+  {
+    "id": "act-07",
+    "exam": "ACT",
+    "section": "Mathematics",
+    "topic": "Statistics and Probability",
+    "difficulty": "Medium",
+    "prompt": "A class has 12 students with an average score of 70. A student scoring 90 joins the class. What is the new average, to the nearest tenth?",
+    "choices": [
+      "70",
+      "71",
+      "71.5",
+      "72"
+    ],
+    "answer": 2,
+    "explanation": "Original total = 12 × 70 = 840. New mean = 930/13 ≈ 71.54, so 71.5 is closest."
+  },
+  {
+    "id": "act-08",
+    "exam": "ACT",
+    "section": "Mathematics",
+    "topic": "Functions",
+    "difficulty": "Hard",
+    "prompt": "If y = 2x² and x increases from 2 to 3, by how much does y increase?",
+    "choices": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "At x=2, y=8; at x=3, y=18. Increase = 10."
+  },
+  {
+    "id": "act-09",
+    "exam": "ACT",
+    "section": "Reading",
+    "topic": "Key Ideas and Details",
+    "difficulty": "Easy",
+    "prompt": "Passage: The museum extended its evening hours after surveys showed that many workers could not visit during the day. What prompted the change?",
+    "choices": [
+      "A decline in ticket prices",
+      "Survey feedback about daytime access",
+      "A new museum building",
+      "A request from school teachers"
+    ],
+    "answer": 1,
+    "explanation": "The passage identifies survey feedback from workers as the reason."
+  },
+  {
+    "id": "act-10",
+    "exam": "ACT",
+    "section": "Reading",
+    "topic": "Inference",
+    "difficulty": "Medium",
+    "prompt": "Passage: A researcher repeated a field measurement at several locations and obtained similar results, although one site differed after heavy rainfall. Which inference is best supported?",
+    "choices": [
+      "The measurement method always fails.",
+      "Local conditions may influence results.",
+      "Rainfall never affects measurements.",
+      "All sites have identical conditions."
+    ],
+    "answer": 1,
+    "explanation": "The exception following rainfall suggests local conditions can affect the measurement."
+  },
+  {
+    "id": "act-11",
+    "exam": "ACT",
+    "section": "Reading",
+    "topic": "Author's Purpose",
+    "difficulty": "Medium",
+    "prompt": "Passage: The article describes how a neighbourhood group mapped unsafe crossings and presented the findings to city officials. Its primary purpose is to:",
+    "choices": [
+      "explain a community-led effort to identify a safety issue",
+      "argue that maps are unreliable",
+      "describe the history of city government",
+      "compare different sports"
+    ],
+    "answer": 0,
+    "explanation": "The passage focuses on the group's mapping and advocacy process."
+  },
+  {
+    "id": "act-12",
+    "exam": "ACT",
+    "section": "Reading",
+    "topic": "Vocabulary in Context",
+    "difficulty": "Hard",
+    "prompt": "In the sentence 'The evidence was sparse, so the researchers avoided a definitive conclusion,' sparse most nearly means:",
+    "choices": [
+      "abundant",
+      "limited",
+      "conclusive",
+      "irrelevant"
+    ],
+    "answer": 1,
+    "explanation": "Sparse means scant or limited."
+  },
+  {
+    "id": "act-13",
+    "exam": "ACT",
+    "section": "Science (Optional)",
+    "topic": "Data Interpretation",
+    "difficulty": "Medium",
+    "prompt": "A plant study reports average growth of 2 cm under low light, 5 cm under moderate light and 4 cm under high light. Which condition produced the greatest average growth?",
+    "choices": [
+      "Low light",
+      "Moderate light",
+      "High light",
+      "All were equal"
+    ],
+    "answer": 1,
+    "explanation": "The reported maximum is 5 cm under moderate light."
+  },
+  {
+    "id": "act-14",
+    "exam": "ACT",
+    "section": "Science (Optional)",
+    "topic": "Scientific Investigation",
+    "difficulty": "Hard",
+    "prompt": "A student tests whether fertilizer affects plant growth but uses different plant species in the treatment and control groups. What is the main design problem?",
+    "choices": [
+      "The sample has no plants.",
+      "Plant species is a confounding variable.",
+      "The study has too many measurements.",
+      "Fertilizer cannot affect growth."
+    ],
+    "answer": 1,
+    "explanation": "Species differences could explain growth differences, preventing isolation of the fertilizer effect."
+  },
+  {
+    "id": "act-15",
+    "exam": "ACT",
+    "section": "Science (Optional)",
+    "topic": "Evaluating Models and Evidence",
+    "difficulty": "Medium",
+    "prompt": "A model predicts that increasing insulation reduces heat loss. Which observation would best support the model?",
+    "choices": [
+      "An insulated container cools more slowly than an otherwise identical uninsulated container.",
+      "A larger container holds more water.",
+      "The room temperature changes during testing.",
+      "The insulation has a different colour."
+    ],
+    "answer": 0,
+    "explanation": "The controlled comparison directly tests the predicted reduction in heat loss."
+  },
+  {
+    "id": "gmat-01",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Problem Solving",
+    "difficulty": "Easy",
+    "prompt": "A firm sells 40 units at $25 each. What is its total revenue?",
+    "choices": [
+      "$500",
+      "$800",
+      "$1,000",
+      "$1,250"
+    ],
+    "answer": 2,
+    "explanation": "Revenue = price × quantity = 25 × 40 = $1,000."
+  },
+  {
+    "id": "gmat-02",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Algebra",
+    "difficulty": "Medium",
+    "prompt": "If 3a + 2 = 20, what is a?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "Subtract 2 and divide by 3: a = 6."
+  },
+  {
+    "id": "gmat-03",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Rates",
+    "difficulty": "Medium",
+    "prompt": "Machine A completes a job in 6 hours and Machine B in 3 hours. Working together at constant rates, how long do they take?",
+    "choices": [
+      "1 hour",
+      "2 hours",
+      "3 hours",
+      "4 hours"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 1/6 + 1/3 = 1/2 job per hour, so time = 2 hours."
+  },
+  {
+    "id": "gmat-04",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Number Properties",
+    "difficulty": "Hard",
+    "prompt": "If integer n leaves remainder 2 when divided by 5, what remainder does 3n leave when divided by 5?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "Write n = 5k + 2. Then 3n = 15k + 6, which leaves remainder 1."
+  },
+  {
+    "id": "gmat-05",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Statistics",
+    "difficulty": "Medium",
+    "prompt": "The average of 6, 8, 10 and x is 9. What is x?",
+    "choices": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "answer": 2,
+    "explanation": "The total must be 4 × 9 = 36; x = 36 - 24 = 12."
+  },
+  {
+    "id": "gmat-06",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Percentages",
+    "difficulty": "Hard",
+    "prompt": "A product's price rises from $80 to $100. By what percentage did it increase?",
+    "choices": [
+      "20%",
+      "22.5%",
+      "25%",
+      "30%"
+    ],
+    "answer": 2,
+    "explanation": "Increase = 20; percentage increase = 20/80 × 100 = 25%."
+  },
+  {
+    "id": "gmat-07",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Geometry",
+    "difficulty": "Easy",
+    "prompt": "A square has area 49 cm². What is its perimeter?",
+    "choices": [
+      "14 cm",
+      "21 cm",
+      "28 cm",
+      "49 cm"
+    ],
+    "answer": 2,
+    "explanation": "Side = √49 = 7 cm; perimeter = 4 × 7 = 28 cm."
+  },
+  {
+    "id": "gmat-08",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Probability",
+    "difficulty": "Hard",
+    "prompt": "A box has 4 defective and 6 non-defective items. If one item is selected at random, what is the probability it is non-defective?",
+    "choices": [
+      "2/5",
+      "3/5",
+      "2/3",
+      "4/5"
+    ],
+    "answer": 1,
+    "explanation": "There are 6 non-defective items out of 10, so probability = 6/10 = 3/5."
+  },
+  {
+    "id": "gmat-09",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Critical Reasoning",
+    "difficulty": "Medium",
+    "prompt": "A retailer plans to open a store in a district because online orders from that district have doubled. Which fact most strengthens the plan?",
+    "choices": [
+      "The retailer's online customers in the district frequently select in-store pickup when offered.",
+      "The district has several parks.",
+      "The retailer changed its logo last year.",
+      "The district's postal code is new."
+    ],
+    "answer": 0,
+    "explanation": "Existing customers choosing pickup indicate potential demand for a physical location."
+  },
+  {
+    "id": "gmat-10",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Critical Reasoning",
+    "difficulty": "Hard",
+    "prompt": "A manager says a new meeting policy improved decisions because fewer projects were delayed afterward. Which fact most weakens the conclusion?",
+    "choices": [
+      "The company also reduced the number of projects undertaken during the same period.",
+      "The meetings were shorter.",
+      "Employees received agendas in advance.",
+      "The policy applied to all departments."
+    ],
+    "answer": 0,
+    "explanation": "Fewer projects create fewer opportunities for delay, offering an alternative explanation."
+  },
+  {
+    "id": "gmat-11",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Reading Comprehension",
+    "difficulty": "Easy",
+    "prompt": "Passage: A manufacturer adopted preventive maintenance after unplanned equipment stoppages disrupted production. What was the principal reason for the change?",
+    "choices": [
+      "To increase product prices",
+      "To reduce disruptions from equipment failures",
+      "To eliminate quality inspections",
+      "To reduce the number of employees"
+    ],
+    "answer": 1,
+    "explanation": "The passage states that unplanned stoppages disrupted production."
+  },
+  {
+    "id": "gmat-12",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Inference",
+    "difficulty": "Medium",
+    "prompt": "Passage: A survey found that customers who used the mobile app placed orders more frequently. The report notes that frequent customers were also more likely to download the app. Which conclusion is most defensible?",
+    "choices": [
+      "The app certainly causes higher order frequency.",
+      "The relationship may reflect selection effects as well as any app effect.",
+      "No customers use the app.",
+      "The survey proves that app use reduces sales."
+    ],
+    "answer": 1,
+    "explanation": "The report identifies reverse selection as a possible explanation, so causation is not established."
+  },
+  {
+    "id": "gmat-13",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Data Sufficiency",
+    "difficulty": "Medium",
+    "prompt": "Is integer n even? (1) n² is even. (2) n is divisible by 3. Which statement is correct?",
+    "choices": [
+      "Statement 1 alone is sufficient; statement 2 alone is not.",
+      "Statement 2 alone is sufficient; statement 1 alone is not.",
+      "Both statements together are sufficient, neither alone is sufficient.",
+      "Each statement alone is sufficient.",
+      "The statements together are not sufficient."
+    ],
+    "answer": 0,
+    "explanation": "If n² is even, n must be even. Divisibility by 3 does not determine parity."
+  },
+  {
+    "id": "gmat-14",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Table Analysis",
+    "difficulty": "Easy",
+    "prompt": "A table shows quarterly sales: Q1 = 120, Q2 = 150, Q3 = 135, Q4 = 195. Which quarter had the highest sales?",
+    "choices": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "answer": 3,
+    "explanation": "Q4 has the largest value, 195."
+  },
+  {
+    "id": "gmat-15",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Graphics Interpretation",
+    "difficulty": "Medium",
+    "prompt": "A chart shows revenue rising from $2.0 million to $2.5 million. What is the percentage increase?",
+    "choices": [
+      "15%",
+      "20%",
+      "25%",
+      "30%"
+    ],
+    "answer": 2,
+    "explanation": "Increase = 0.5; 0.5/2.0 × 100 = 25%."
+  },
+  {
+    "id": "gmat-16",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Two-Part Analysis",
+    "difficulty": "Hard",
+    "prompt": "A firm must choose a plan. Plan A costs $12,000 fixed plus $4 per unit; Plan B costs $8,000 fixed plus $6 per unit. At what output are costs equal, and which plan is cheaper above that output?",
+    "choices": [
+      "1,000 units; Plan A",
+      "2,000 units; Plan A",
+      "2,000 units; Plan B",
+      "4,000 units; Plan B"
+    ],
+    "answer": 1,
+    "explanation": "Set 12,000 + 4q = 8,000 + 6q, giving q = 2,000. Above 2,000, Plan A's lower variable cost makes it cheaper."
+  },
+  {
+    "id": "gmat-17",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Multi-Source Reasoning",
+    "difficulty": "Medium",
+    "prompt": "A supplier email states delivery will take 5 days. A logistics dashboard estimates 8 days because of a port delay. Which conclusion is best supported?",
+    "choices": [
+      "The order will certainly arrive in 5 days.",
+      "The dashboard identifies a risk that may make the supplier's estimate optimistic.",
+      "The supplier has cancelled the order.",
+      "The port delay has no relevance."
+    ],
+    "answer": 1,
+    "explanation": "The two sources conflict, and the dashboard provides a reason the shorter estimate may not hold."
+  },
+  {
+    "id": "gmat-18",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Data Sufficiency",
+    "difficulty": "Hard",
+    "prompt": "Is x greater than 0? (1) x² = 9. (2) x³ = 27. Which statement is correct?",
+    "choices": [
+      "Statement 1 alone is sufficient.",
+      "Statement 2 alone is sufficient.",
+      "Together they are sufficient, but neither alone is sufficient.",
+      "Each statement alone is sufficient.",
+      "The statements together are not sufficient."
+    ],
+    "answer": 1,
+    "explanation": "x² = 9 permits x = ±3; x³ = 27 gives x = 3, which is positive."
+  },
+  {
+    "id": "gmat-19",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Table Analysis",
+    "difficulty": "Hard",
+    "prompt": "A company reports units sold and returns: Product A 500 sold/20 returned; B 400/12; C 300/18. Which product has the lowest return rate?",
+    "choices": [
+      "A",
+      "B",
+      "C",
+      "A and B are equal"
+    ],
+    "answer": 1,
+    "explanation": "Rates: A=4%, B=3%, C=6%; Product B is lowest."
+  },
+  {
+    "id": "gmat-20",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Graphics Interpretation",
+    "difficulty": "Easy",
+    "prompt": "A line chart shows monthly users increasing from 800 to 1,000. What is the absolute increase?",
+    "choices": [
+      "100",
+      "150",
+      "200",
+      "250"
+    ],
+    "answer": 2,
+    "explanation": "Absolute increase = 1,000 - 800 = 200."
+  },
+  {
+    "id": "lsat-16",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Necessary Assumption",
+    "difficulty": "Hard",
+    "prompt": "A transit agency predicts that adding a direct route will increase ridership because many commuters currently transfer twice. The prediction assumes that:",
+    "choices": [
+      "the new route will be available only at weekends",
+      "the direct route's schedule and fares will be attractive enough for some commuters to use it",
+      "all commuters dislike public transport",
+      "the agency will discontinue every existing route",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The route can increase ridership only if its practical service characteristics make it usable by at least some commuters."
+  },
+  {
+    "id": "lsat-17",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Weaken",
+    "difficulty": "Medium",
+    "prompt": "A manufacturer claims its recyclable packaging increased customer loyalty because repeat purchases rose after the packaging change. Which fact most weakens the claim?",
+    "choices": [
+      "The company introduced a substantial loyalty discount at the same time.",
+      "The packaging is made from paper.",
+      "The product is sold in several countries.",
+      "The company surveyed customers about packaging.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 0,
+    "explanation": "The simultaneous discount is an alternative explanation for repeat purchases."
+  },
+  {
+    "id": "lsat-18",
+    "exam": "LSAT",
+    "section": "Logical Reasoning",
+    "topic": "Inference",
+    "difficulty": "Easy",
+    "prompt": "Every approved proposal has a budget review. Proposal R has no budget review. Which conclusion follows?",
+    "choices": [
+      "R is approved.",
+      "R is not approved.",
+      "All proposals lack budgets.",
+      "R must be rejected for cost reasons.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "If approval requires a budget review, a proposal without one cannot be approved."
+  },
+  {
+    "id": "lsat-19",
+    "exam": "LSAT",
+    "section": "Reading Comprehension",
+    "topic": "Inference",
+    "difficulty": "Hard",
+    "prompt": "Passage: A regional study found that smaller farms adopted soil sensors more slowly than larger farms. Interviews suggest that upfront costs and limited technical support were common concerns. Which inference is best supported?",
+    "choices": [
+      "Small farms are uninterested in technology.",
+      "Cost and support barriers may help explain slower adoption among smaller farms.",
+      "Sensors are ineffective on small farms.",
+      "Large farms never face adoption barriers.",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The interviews identify plausible barriers, without proving they are the only causes."
+  },
+  {
+    "id": "lsat-20",
+    "exam": "LSAT",
+    "section": "Reading Comprehension",
+    "topic": "Purpose",
+    "difficulty": "Medium",
+    "prompt": "Passage: The author first describes a successful wetland restoration, then notes that the project relied on unusual land ownership arrangements and long-term funding. The second point mainly:",
+    "choices": [
+      "undermines all restoration projects",
+      "identifies conditions that may limit replication",
+      "changes the subject to farming",
+      "claims funding is unnecessary",
+      "The conclusion is supported only by an unrelated personal preference."
+    ],
+    "answer": 1,
+    "explanation": "The author qualifies how easily the example can be reproduced elsewhere."
+  },
+  {
+    "id": "sat-16",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Craft and Structure",
+    "difficulty": "Hard",
+    "prompt": "Passage: The novelist's early reviews were mixed; nevertheless, later critics praised the work's experimental structure. In context, nevertheless signals:",
+    "choices": [
+      "a cause",
+      "a contrast",
+      "a sequence",
+      "an example"
+    ],
+    "answer": 1,
+    "explanation": "'Nevertheless' introduces a contrast with the earlier mixed reviews."
+  },
+  {
+    "id": "sat-17",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Information and Ideas",
+    "difficulty": "Medium",
+    "prompt": "Passage: A survey of 200 residents found that 120 preferred the proposed park design. Which percentage preferred the design?",
+    "choices": [
+      "40%",
+      "50%",
+      "60%",
+      "70%"
+    ],
+    "answer": 2,
+    "explanation": "120/200 = 0.60, or 60%."
+  },
+  {
+    "id": "sat-18",
+    "exam": "SAT",
+    "section": "Reading and Writing",
+    "topic": "Expression of Ideas",
+    "difficulty": "Hard",
+    "prompt": "A student wants to add a transition showing that the next sentence presents a contrasting viewpoint. Which transition is most appropriate?",
+    "choices": [
+      "Similarly",
+      "For example",
+      "However",
+      "Therefore"
+    ],
+    "answer": 2,
+    "explanation": "'However' signals contrast."
+  },
+  {
+    "id": "sat-19",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Problem-Solving and Data Analysis",
+    "difficulty": "Easy",
+    "prompt": "A recipe uses 3 cups of flour for 12 servings. At the same rate, how many cups are needed for 20 servings?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "The rate is 3/12 = 0.25 cup per serving; 20 servings require 5 cups."
+  },
+  {
+    "id": "sat-20",
+    "exam": "SAT",
+    "section": "Mathematics",
+    "topic": "Geometry and Trigonometry",
+    "difficulty": "Hard",
+    "prompt": "A circle's circumference is 18π. What is its radius?",
+    "choices": [
+      "6",
+      "9",
+      "18",
+      "36"
+    ],
+    "answer": 1,
+    "explanation": "C = 2πr, so 18π = 2πr and r = 9."
+  },
+  {
+    "id": "act-16",
+    "exam": "ACT",
+    "section": "English",
+    "topic": "Production of Writing",
+    "difficulty": "Hard",
+    "prompt": "A writer wants to emphasise the sequence of events in a process description. Which transition best introduces the final step?",
+    "choices": [
+      "For instance",
+      "Meanwhile",
+      "Finally",
+      "In contrast"
+    ],
+    "answer": 2,
+    "explanation": "'Finally' clearly signals the last step in a sequence."
+  },
+  {
+    "id": "act-17",
+    "exam": "ACT",
+    "section": "Mathematics",
+    "topic": "Number and Quantity",
+    "difficulty": "Medium",
+    "prompt": "What is 3/4 of 64?",
+    "choices": [
+      "16",
+      "32",
+      "48",
+      "56"
+    ],
+    "answer": 2,
+    "explanation": "64 × 3/4 = 48."
+  },
+  {
+    "id": "act-18",
+    "exam": "ACT",
+    "section": "Mathematics",
+    "topic": "Statistics and Probability",
+    "difficulty": "Hard",
+    "prompt": "A fair coin is tossed twice. What is the probability of getting exactly one head?",
+    "choices": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "Outcomes are HH, HT, TH, TT; two of four have exactly one head."
+  },
+  {
+    "id": "act-19",
+    "exam": "ACT",
+    "section": "Reading",
+    "topic": "Integration of Knowledge and Ideas",
+    "difficulty": "Hard",
+    "prompt": "Passage A says a city's tree-planting programme reduced summer surface temperatures on shaded streets. Passage B notes that maintenance costs were higher than expected. Which statement best integrates the passages?",
+    "choices": [
+      "The programme had no benefits.",
+      "The programme showed a local cooling benefit but also presented cost challenges.",
+      "The programme reduced winter rainfall.",
+      "Both passages focus only on tree species."
+    ],
+    "answer": 1,
+    "explanation": "The combined view recognises the reported benefit and the operational challenge."
+  },
+  {
+    "id": "act-20",
+    "exam": "ACT",
+    "section": "Science (Optional)",
+    "topic": "Interpretation of Data",
+    "difficulty": "Easy",
+    "prompt": "A sample's mass is 20 g and its volume is 5 cm³. What is its density?",
+    "choices": [
+      "2 g/cm³",
+      "4 g/cm³",
+      "5 g/cm³",
+      "10 g/cm³"
+    ],
+    "answer": 1,
+    "explanation": "Density = mass/volume = 20/5 = 4 g/cm³."
+  }
+]
