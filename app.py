@@ -1,5 +1,7 @@
 import json
 import re
+import ast
+import math
 from pathlib import Path
 from urllib.parse import quote
 
@@ -159,7 +161,7 @@ with st.sidebar:
     st.caption("Engineering & Science Toolkit")
     page = st.radio(
         "Navigation",
-        ["Home", "Formula Library", "Disciplines", "Unit Converter", "About & Disclaimer"],
+        ["Home", "Formula Library", "Disciplines", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "About & Disclaimer"],
         label_visibility="collapsed",
     )
     st.divider()
@@ -268,41 +270,261 @@ elif page == "Disciplines":
 # ----------------------------- Unit Converter -----------------------------
 elif page == "Unit Converter":
     st.title("Unit Converter")
-    st.write("Enter a value, choose compatible source and target units, and convert.")
-    value = st.number_input("Value", value=1.0, format="%.8g")
-    common_units = [
-        "meter", "kilometer", "centimeter", "millimeter", "mile", "foot", "inch",
-        "kilogram", "gram", "milligram", "tonne", "pound",
-        "second", "minute", "hour", "day",
-        "meter/second", "kilometer/hour", "mile/hour",
-        "newton", "kilonewton", "pound_force",
-        "pascal", "kilopascal", "megapascal", "bar", "psi",
-        "joule", "kilojoule", "calorie", "kilowatt_hour",
-        "watt", "kilowatt", "megawatt", "horsepower",
-        "ampere", "milliampere", "volt", "millivolt", "ohm", "kilohm",
-        "farad", "microfarad", "nanofarad", "henry", "millihenry",
-        "hertz", "kilohertz", "megahertz", "gigahertz",
-        "liter", "milliliter", "meter**3", "liter/second", "meter**3/second",
-        "degree_Celsius", "kelvin", "degree_Fahrenheit",
-        "meter**2", "hectare", "acre", "newton*meter",
-        "kilogram/meter**3", "pascal*second", "meter**2/second",
-        "radian", "degree",
-    ]
+    st.write("Convert values between compatible units. The converter checks dimensional compatibility before conversion.")
+    value = st.number_input("Value to convert", value=1.0, format="%.10g")
     c1, c2 = st.columns(2)
     with c1:
-        from_unit = st.selectbox("From unit", common_units, index=0)
+        from_unit = st.text_input("From unit", value="meter", help="Examples: m, km, kg, kW, bar, psi, degC")
     with c2:
-        to_unit = st.selectbox("To unit", common_units, index=1)
-    if st.button("Convert", type="primary"):
+        to_unit = st.text_input("To unit", value="foot", help="Enter a compatible target unit.")
+    if st.button("Convert", type="primary", key="unit_convert"):
         try:
-            quantity = Q_(value, from_unit)
-            converted = quantity.to(to_unit)
-            st.success(f"{value:g} {from_unit} = {converted.magnitude:.10g} {to_unit}")
-        except pint.errors.DimensionalityError:
-            st.error("These units measure different dimensions and cannot be converted.")
+            source_unit = ureg.parse_units(from_unit.strip())
+            target_unit = ureg.parse_units(to_unit.strip())
+            source_dim = source_unit.dimensionality
+            target_dim = target_unit.dimensionality
+            if source_dim != target_dim:
+                st.error(f"Incompatible dimensions: {source_dim} cannot be converted to {target_dim}.")
+            else:
+                result = Q_(value, source_unit).to(target_unit)
+                st.success(f"{value:.10g} {source_unit:~} = {result.magnitude:.10g} {target_unit:~}")
+                st.markdown("**Calculation explanation**")
+                st.write(f"The input quantity has dimensionality `{source_dim}`. The target unit has the same dimensionality, so Pint applies the appropriate scale and offset conversion.")
         except Exception as exc:
-            st.error(f"Conversion error: {exc}")
-    st.caption("Angle, temperature, logarithmic and context-dependent units require care. Dimensional compatibility alone does not establish engineering suitability.")
+            st.error(f"Could not perform conversion. Check the unit spelling and value. Details: {exc}")
+
+# ----------------------------- Formula Calculator -----------------------------
+elif page == "Formula Calculator":
+    st.title("Formula Calculator")
+    st.write("Evaluate a mathematical expression using values with units. Addition and subtraction require compatible dimensions; multiplication and division combine dimensions.")
+    st.info("Use Python-style expression syntax: `V * I`, `m * a`, `0.5 * rho * v**2`. Supported operators are +, -, *, / and **. Use `sqrt(x)` for square roots.")
+    formula_presets = {
+        "Electrical power: P = V × I": "V * I",
+        "Ohm's law: V = I × R": "I * R",
+        "Kinetic energy: E = 0.5 × m × v²": "0.5 * m * v**2",
+        "Density: rho = m / volume": "m / volume",
+        "Pressure: p = F / A": "F / A",
+        "Flow rate: Q = A × v": "A * v",
+        "Mechanical power: P = torque × angular velocity": "torque * omega",
+        "Custom expression": "",
+    }
+    selected_formula = st.selectbox("Choose a formula", list(formula_presets))
+    expression = st.text_input("Formula expression", value=formula_presets[selected_formula], help="Variables must be names such as V, I, R, m, v, F, A.")
+    def safe_eval(node, values):
+        if isinstance(node, ast.Expression):
+            return safe_eval(node.body, values)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return node.value
+        if isinstance(node, ast.Name):
+            if node.id in values:
+                return values[node.id]
+            if node.id == "pi":
+                return math.pi
+            if node.id == "e":
+                return math.e
+            raise ValueError(f"Unknown variable: {node.id}")
+        if isinstance(node, ast.BinOp):
+            left, right = safe_eval(node.left, values), safe_eval(node.right, values)
+            if isinstance(node.op, ast.Add): return left + right
+            if isinstance(node.op, ast.Sub): return left - right
+            if isinstance(node.op, ast.Mult): return left * right
+            if isinstance(node.op, ast.Div): return left / right
+            if isinstance(node.op, ast.Pow): return left ** right
+            raise ValueError("Unsupported mathematical operator.")
+        if isinstance(node, ast.UnaryOp):
+            value = safe_eval(node.operand, values)
+            if isinstance(node.op, ast.USub): return -value
+            if isinstance(node.op, ast.UAdd): return value
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "sqrt" and len(node.args) == 1:
+            return safe_eval(node.args[0], values) ** 0.5
+        raise ValueError("Unsupported expression element. Use variables, numbers, +, -, *, /, ** and sqrt().")
+    try:
+        parsed = ast.parse(expression, mode="eval")
+        allowed_names = set()
+        for node in ast.walk(parsed):
+            if isinstance(node, ast.Name) and node.id not in {"sqrt", "pi", "e"}:
+                allowed_names.add(node.id)
+        if not expression.strip():
+            st.warning("Enter a formula expression to continue.")
+        else:
+            st.markdown("**Input variables**")
+            st.caption("Enter a numerical value and its unit for each variable. Use `dimensionless` for a pure number.")
+            values = {}
+            input_cols = st.columns(2)
+            for idx, variable in enumerate(sorted(allowed_names)):
+                with input_cols[idx % 2]:
+                    v1, v2 = st.columns([1, 1])
+                    with v1:
+                        number = st.number_input(f"{variable} value", value=1.0, key=f"formula_val_{variable}", format="%.8g")
+                    with v2:
+                        unit = st.text_input(f"{variable} unit", value="dimensionless", key=f"formula_unit_{variable}")
+                    try:
+                        values[variable] = Q_(number, ureg.parse_units(unit.strip()))
+                    except Exception as unit_error:
+                        st.error(f"Invalid unit for {variable}: {unit_error}")
+            output_unit = st.text_input("Optional result unit", value="", help="Leave blank to display the result in its calculated units.")
+            if st.button("Calculate formula", type="primary"):
+                try:
+                    result = safe_eval(parsed, values)
+                    if not isinstance(result, pint.Quantity):
+                        result = Q_(result, ureg.dimensionless)
+                    st.success(f"Result: {result:~.8g}")
+                    st.markdown("**Calculation explanation**")
+                    st.write(f"Evaluated expression: `{expression}`")
+                    st.write("Each input was represented as a unit-aware quantity. The unit library checked dimensional compatibility during arithmetic.")
+                    if output_unit.strip():
+                        target = ureg.parse_units(output_unit.strip())
+                        converted = result.to(target)
+                        st.write(f"Converted result: **{converted:~.8g}**")
+                    st.caption(f"Result dimensionality: `{result.dimensionality}`")
+                except pint.errors.DimensionalityError as exc:
+                    st.error(f"Dimensional incompatibility: {exc}")
+                except ZeroDivisionError:
+                    st.error("Division by zero is not permitted.")
+                except Exception as exc:
+                    st.error(f"Calculation could not be completed: {exc}")
+    except SyntaxError as exc:
+        st.error(f"Formula syntax error: {exc}")
+
+# ----------------------------- Engineering Calculators -----------------------------
+elif page == "Engineering Calculators":
+    st.title("Engineering Calculators")
+    st.write("A set of practical preliminary calculators. Each tool displays the governing relationship, inputs and units.")
+    calculator = st.selectbox("Select calculator", [
+        "Ohm's law",
+        "DC electrical power",
+        "Three-phase electrical power",
+        "Rectangle area",
+        "Normal stress",
+        "Fluid volumetric flow rate",
+        "Mass density",
+        "Kinetic energy",
+    ])
+    def show_result(title, equation, result, explanation, caveat=None):
+        st.success(f"{title}: {result:~.8g}")
+        st.markdown(f"**Governing relationship:** `{equation}`")
+        st.markdown("**Calculation explanation**")
+        st.write(explanation)
+        if caveat:
+            st.info(caveat)
+    if calculator == "Ohm's law":
+        st.subheader("Ohm's law")
+        st.latex(r"V = I R")
+        mode = st.radio("Calculate", ["Voltage (V)", "Current (I)", "Resistance (R)"], horizontal=True)
+        units = {"Voltage (V)": ("Current", "A", "Resistance", "ohm"),
+                 "Current (I)": ("Voltage", "V", "Resistance", "ohm"),
+                 "Resistance (R)": ("Voltage", "V", "Current", "A")}
+        first, u1, second, u2 = units[mode]
+        a = st.number_input(f"{first} ({u1})", min_value=0.0, value=2.0, key="ohm_a")
+        b = st.number_input(f"{second} ({u2})", min_value=0.0, value=5.0, key="ohm_b")
+        if st.button("Calculate", key="ohm_calc"):
+            if mode == "Voltage (V)": result = Q_(a, "A") * Q_(b, "ohm")
+            elif mode == "Current (I)":
+                if b == 0: st.error("Resistance must be greater than zero."); st.stop()
+                result = Q_(a, "V") / Q_(b, "ohm")
+            else:
+                if b == 0: st.error("Current must be greater than zero."); st.stop()
+                result = Q_(a, "V") / Q_(b, "A")
+            show_result(mode, "V = I × R", result, "Ohm's law relates voltage, current and resistance for an ohmic element under the applicable operating conditions.")
+    elif calculator == "DC electrical power":
+        st.subheader("DC electrical power")
+        st.latex(r"P = V I")
+        voltage = st.number_input("Voltage (V)", min_value=0.0, value=24.0, key="dc_v")
+        current = st.number_input("Current (A)", min_value=0.0, value=5.0, key="dc_i")
+        if st.button("Calculate", key="dc_calc"):
+            result = Q_(voltage, "V") * Q_(current, "A")
+            show_result("DC power", "P = V × I", result.to("W"), "For a DC circuit, electrical power is the product of voltage across the load and current through it.")
+    elif calculator == "Three-phase electrical power":
+        st.subheader("Three-phase real power")
+        st.latex(r"P = \\sqrt{3} V_L I_L \\cos\\phi")
+        voltage = st.number_input("Line-to-line voltage (V)", min_value=0.0, value=400.0, key="3ph_v")
+        current = st.number_input("Line current (A)", min_value=0.0, value=10.0, key="3ph_i")
+        pf = st.number_input("Power factor (0 to 1)", min_value=0.0, max_value=1.0, value=0.9, key="3ph_pf")
+        if st.button("Calculate", key="3ph_calc"):
+            result = math.sqrt(3) * Q_(voltage, "V") * Q_(current, "A") * pf
+            show_result("Three-phase real power", "P = √3 × V_L × I_L × power factor", result.to("kW"), "Uses balanced three-phase conditions and line-to-line voltage with line current.", "Assumes a balanced sinusoidal system. For distorted waveforms or unbalanced loads, use an appropriate power calculation.")
+    elif calculator == "Rectangle area":
+        st.subheader("Rectangle area")
+        st.latex(r"A = L W")
+        length = st.number_input("Length (m)", min_value=0.0, value=10.0, key="rect_l")
+        width = st.number_input("Width (m)", min_value=0.0, value=5.0, key="rect_w")
+        if st.button("Calculate", key="rect_calc"):
+            result = Q_(length, "m") * Q_(width, "m")
+            show_result("Rectangle area", "A = L × W", result.to("m^2"), "Area is calculated by multiplying the perpendicular length and width.")
+    elif calculator == "Normal stress":
+        st.subheader("Average normal stress")
+        st.latex(r"\\sigma = \\frac{F}{A}")
+        force = st.number_input("Axial force (N)", min_value=0.0, value=10000.0, key="stress_f")
+        area = st.number_input("Cross-sectional area (mm²)", min_value=0.0, value=100.0, key="stress_a")
+        if st.button("Calculate", key="stress_calc"):
+            if area <= 0: st.error("Area must be greater than zero.")
+            else:
+                result = Q_(force, "N") / Q_(area, "mm^2")
+                show_result("Average normal stress", "σ = F / A", result.to("MPa"), "Average axial stress is the applied axial force divided by the resisting cross-sectional area.", "This is an average-stress calculation; it does not check buckling, stress concentrations, fatigue, material capacity or design-code requirements.")
+    elif calculator == "Fluid volumetric flow rate":
+        st.subheader("Volumetric flow rate")
+        st.latex(r"Q = A v")
+        area = st.number_input("Flow area (m²)", min_value=0.0, value=0.05, key="flow_a")
+        velocity = st.number_input("Average flow velocity (m/s)", min_value=0.0, value=2.0, key="flow_v")
+        if st.button("Calculate", key="flow_calc"):
+            result = Q_(area, "m^2") * Q_(velocity, "m/s")
+            show_result("Volumetric flow rate", "Q = A × v", result.to("L/s"), "Volumetric flow rate equals the cross-sectional flow area multiplied by average velocity.", "Assumes the supplied velocity represents the cross-sectional average and the flow is appropriately described by this one-dimensional relation.")
+    elif calculator == "Mass density":
+        st.subheader("Mass density")
+        st.latex(r"\\rho = \\frac{m}{V}")
+        mass = st.number_input("Mass (kg)", min_value=0.0, value=100.0, key="density_m")
+        volume = st.number_input("Volume (m³)", min_value=0.0, value=0.05, key="density_v")
+        if st.button("Calculate", key="density_calc"):
+            if volume <= 0: st.error("Volume must be greater than zero.")
+            else:
+                result = Q_(mass, "kg") / Q_(volume, "m^3")
+                show_result("Mass density", "ρ = m / V", result.to("kg/m^3"), "Density is mass divided by the volume occupied.")
+    elif calculator == "Kinetic energy":
+        st.subheader("Translational kinetic energy")
+        st.latex(r"E_k = \\frac{1}{2} m v^2")
+        mass = st.number_input("Mass (kg)", min_value=0.0, value=10.0, key="kin_m")
+        velocity = st.number_input("Speed (m/s)", min_value=0.0, value=3.0, key="kin_v")
+        if st.button("Calculate", key="kin_calc"):
+            result = 0.5 * Q_(mass, "kg") * Q_(velocity, "m/s") ** 2
+            show_result("Kinetic energy", "Eₖ = ½ m v²", result.to("J"), "Translational kinetic energy depends on mass and the square of speed.")
+
+# ----------------------------- Dimensional Checker -----------------------------
+elif page == "Dimensional Checker":
+    st.title("Dimensional Compatibility Checker")
+    st.write("Check whether two units have compatible physical dimensions, or inspect the dimensionality of a unit.")
+    mode = st.radio("Check type", ["Compare two units", "Inspect one unit"], horizontal=True)
+    if mode == "Compare two units":
+        c1, c2 = st.columns(2)
+        with c1:
+            unit_a = st.text_input("First unit", value="newton")
+        with c2:
+            unit_b = st.text_input("Second unit", value="kg*m/s^2")
+        if st.button("Check compatibility", type="primary", key="dim_compare"):
+            try:
+                ua, ub = ureg.parse_units(unit_a.strip()), ureg.parse_units(unit_b.strip())
+                da, db = ua.dimensionality, ub.dimensionality
+                st.write(f"First dimensionality: `{da}`")
+                st.write(f"Second dimensionality: `{db}`")
+                if da == db:
+                    st.success("Dimensionally compatible. A value expressed in the first unit can be converted to the second unit.")
+                    try:
+                        st.write(f"Conversion factor: 1 {ua:~} = {Q_(1, ua).to(ub).magnitude:.10g} {ub:~}")
+                    except Exception:
+                        st.caption("The units are dimensionally compatible, but a direct conversion may require additional context.")
+                else:
+                    st.error("Dimensionally incompatible. These units cannot be directly converted.")
+            except Exception as exc:
+                st.error(f"Invalid unit expression: {exc}")
+    else:
+        unit = st.text_input("Unit expression", value="kg*m/s^2")
+        if st.button("Inspect dimensions", type="primary", key="dim_inspect"):
+            try:
+                parsed_unit = ureg.parse_units(unit.strip())
+                st.success(f"Unit: {parsed_unit:~}")
+                st.write(f"Dimensionality: `{parsed_unit.dimensionality}`")
+                st.write(f"SI base-unit representation: `{Q_(1, parsed_unit).to_base_units():~.8g}`")
+            except Exception as exc:
+                st.error(f"Invalid unit expression: {exc}")
 
 # ----------------------------- About -----------------------------
 elif page == "About & Disclaimer":
