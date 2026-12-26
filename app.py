@@ -10,7 +10,7 @@ import pint
 import streamlit as st
 
 st.set_page_config(
-    page_title="Engineering & Science Toolkit",
+    page_title="Engineering & Science Toolkit | Formulas, Calculators & Guides",
     page_icon="📐",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -73,6 +73,15 @@ for slug in df["slug"]:
     seen[slug] = seen.get(slug, 0) + 1
     unique_slugs.append(slug if seen[slug] == 1 else f"{slug}-{seen[slug]}")
 df["slug"] = unique_slugs
+
+@st.cache_data
+def load_articles():
+    articles_path = Path(__file__).parent / "content" / "articles.json"
+    with articles_path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+articles = load_articles()
+articles_by_slug = {article["slug"]: article for article in articles}
 
 # ----------------------------- Styling -----------------------------
 st.markdown("""
@@ -138,6 +147,45 @@ def render_quantity(item):
         "standards and authoritative references before using them in engineering design."
     )
 
+# ----------------------------- Article detail route -----------------------------
+article_slug = st.query_params.get("article")
+if article_slug:
+    article = articles_by_slug.get(article_slug)
+    if not article:
+        st.error("The requested educational article could not be found.")
+        if st.button("Return to Articles"):
+            st.query_params.clear()
+            st.rerun()
+    else:
+        st.markdown("### 📐 Engineering & Science Toolkit")
+        if st.button("← Back to Educational Articles"):
+            st.query_params.clear()
+            st.rerun()
+        st.title(article["title"])
+        st.caption(f"{article['category']} · {article['read_time']} read")
+        st.markdown(f"*{article['description']}*")
+        st.write(article["intro"])
+        st.divider()
+        for heading, body in article["sections"]:
+            st.subheader(heading)
+            st.write(body)
+        st.divider()
+        st.subheader("Related formula references")
+        st.caption("Open the relevant quantity reference in the formula library.")
+        related_items = []
+        for related_name in article.get("related", []):
+            matches = df[df["name"].str.casefold() == related_name.casefold()]
+            if not matches.empty:
+                item = matches.iloc[0]
+                related_items.append(
+                    f"- **[{item['name']}](?quantity={quote(item['slug'])})** · "
+                    f"{item['field']} · {item['symbol']} · {item['si_unit']}"
+                )
+        if related_items:
+            st.markdown("\\n".join(related_items))
+        st.info("Educational content is provided as a learning aid. Confirm equations, assumptions, units and applicable standards before using calculations in professional work.")
+    st.stop()
+
 # ----------------------------- Detail route -----------------------------
 quantity_slug = st.query_params.get("quantity")
 if quantity_slug:
@@ -161,7 +209,7 @@ with st.sidebar:
     st.caption("Engineering & Science Toolkit")
     page = st.radio(
         "Navigation",
-        ["Home", "Formula Library", "Disciplines", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "About & Disclaimer"],
+        ["Home", "Formula Library", "Disciplines", "Educational Articles", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "About & Disclaimer"],
         label_visibility="collapsed",
     )
     st.divider()
@@ -201,6 +249,11 @@ if page == "Home":
                     f"- **[{item['name']}](?quantity={quote(item['slug'])})** "
                     f"· {item['field']} · {item['symbol']} · {item['si_unit']}"
                 )
+    st.subheader("Educational guides")
+    for article in articles[:4]:
+        st.markdown(f"- **[{article['title']}](?article={quote(article['slug'])})** — {article['description']}")
+    st.caption("Open Educational Articles from the navigation menu to browse all guides.")
+
     st.subheader("Browse disciplines")
     cols = st.columns(2)
     for i, field in enumerate(disciplines):
@@ -266,6 +319,25 @@ elif page == "Disciplines":
             f"- **[{item['name']}](?quantity={quote(item['slug'])})** "
             f"({item['symbol']}; {item['si_unit']})"
         )
+
+# ----------------------------- Educational Articles -----------------------------
+elif page == "Educational Articles":
+    st.title("Engineering & Science Articles")
+    st.write("Practical explanations, worked examples and links to related quantity references.")
+    st.caption(f"{len(articles)} educational guides currently available")
+    category_filter = st.selectbox(
+        "Filter by topic",
+        ["All topics"] + sorted({article["category"] for article in articles}),
+    )
+    selected_articles = articles if category_filter == "All topics" else [
+        article for article in articles if article["category"] == category_filter
+    ]
+    for article in selected_articles:
+        with st.container(border=True):
+            st.markdown(f"### [{article['title']}](?article={quote(article['slug'])})")
+            st.write(article["description"])
+            st.caption(f"{article['category']} · {article['read_time']}")
+    st.info("New articles and worked examples will be added in future content updates.")
 
 # ----------------------------- Unit Converter -----------------------------
 elif page == "Unit Converter":
