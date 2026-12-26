@@ -8,6 +8,7 @@ from urllib.parse import quote
 import pandas as pd
 import pint
 import streamlit as st
+from exam_module import render_exam_page
 
 st.set_page_config(
     page_title="Engineering & Science Toolkit | Formulas, Calculators & Guides",
@@ -209,12 +210,13 @@ with st.sidebar:
     st.caption("Engineering & Science Toolkit")
     page = st.radio(
         "Navigation",
-        ["Home", "Formula Library", "Disciplines", "Educational Articles", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "About & Disclaimer"],
+        ["Home", "Formula Library", "Disciplines", "Educational Articles", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "Exam Mock Tests", "About & Disclaimer"],
         label_visibility="collapsed",
     )
     st.divider()
     st.caption(f"{len(disciplines)} disciplines")
     st.caption(f"{len(df):,} quantity entries")
+    st.caption("5 exam practice banks")
     st.caption("Educational reference application")
 
 # ----------------------------- Home -----------------------------
@@ -598,6 +600,10 @@ elif page == "Dimensional Checker":
             except Exception as exc:
                 st.error(f"Invalid unit expression: {exc}")
 
+# ----------------------------- Exam Mock Tests -----------------------------
+elif page == "Exam Mock Tests":
+    render_exam_page()
+
 # ----------------------------- About -----------------------------
 elif page == "About & Disclaimer":
     st.title("About Engineering & Science Toolkit")
@@ -610,7 +616,8 @@ elif page == "About & Disclaimer":
         "- Searchable library of 500 quantity records.\n"
         "- 20 science and engineering disciplines.\n"
         "- Individual quantity reference pages.\n"
-        "- Unit conversion using the Pint Python library."
+        "- Unit conversion using the Pint Python library.\n"
+        "- Original GRE, LSAT, SAT, ACT and GMAT practice question sets."
     )
     st.subheader("Engineering disclaimer")
     st.warning(
