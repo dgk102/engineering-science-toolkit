@@ -1,0 +1,4502 @@
+[
+  {
+    "field": "Physics",
+    "name": "Length",
+    "symbol": "L",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "A = L × W (rectangle); otherwise measured length",
+    "notes": "Length is a base quantity; its calculation depends on geometry."
+  },
+  {
+    "field": "Physics",
+    "name": "Area",
+    "symbol": "A",
+    "si_unit": "m²",
+    "dimension": "L²",
+    "formula": "A = L × W (rectangle); A = πr² (circle)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Physics",
+    "name": "Volume",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Physics",
+    "name": "Mass",
+    "symbol": "m",
+    "si_unit": "kg",
+    "dimension": "M",
+    "formula": "m = ρV",
+    "notes": "ρ is density and V is volume."
+  },
+  {
+    "field": "Physics",
+    "name": "Time",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Physics",
+    "name": "Speed",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = distance / time",
+    "notes": "Average speed."
+  },
+  {
+    "field": "Physics",
+    "name": "Velocity",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Physics",
+    "name": "Acceleration",
+    "symbol": "a",
+    "si_unit": "m/s²",
+    "dimension": "LT⁻²",
+    "formula": "a = Δv / Δt",
+    "notes": "Average acceleration."
+  },
+  {
+    "field": "Physics",
+    "name": "Force",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Physics",
+    "name": "Weight",
+    "symbol": "W",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "W = mg",
+    "notes": "g is gravitational acceleration."
+  },
+  {
+    "field": "Physics",
+    "name": "Momentum",
+    "symbol": "p",
+    "si_unit": "kg·m/s",
+    "dimension": "MLT⁻¹",
+    "formula": "p = mv",
+    "notes": "Linear momentum."
+  },
+  {
+    "field": "Physics",
+    "name": "Impulse",
+    "symbol": "J",
+    "si_unit": "N·s",
+    "dimension": "MLT⁻¹",
+    "formula": "J = FΔt = Δp",
+    "notes": "For constant force."
+  },
+  {
+    "field": "Physics",
+    "name": "Work",
+    "symbol": "W",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "W = Fd cosθ",
+    "notes": "Constant force; θ is angle between force and displacement."
+  },
+  {
+    "field": "Physics",
+    "name": "Energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Physics",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Physics",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Physics",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Physics",
+    "name": "Frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Physics",
+    "name": "Wavelength",
+    "symbol": "λ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "λ = v/f",
+    "notes": "For a periodic wave."
+  },
+  {
+    "field": "Physics",
+    "name": "Period",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Physics",
+    "name": "Charge",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Physics",
+    "name": "Current",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Physics",
+    "name": "Voltage",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Physics",
+    "name": "Resistance",
+    "symbol": "R",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "R = V/I",
+    "notes": "Ohm's law for an ohmic element."
+  },
+  {
+    "field": "Physics",
+    "name": "Capacitance",
+    "symbol": "C",
+    "si_unit": "F",
+    "dimension": "M⁻¹L⁻²T⁴I²",
+    "formula": "C = Q/V",
+    "notes": "Capacitance definition."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Amount of substance",
+    "symbol": "n",
+    "si_unit": "mol",
+    "dimension": "N",
+    "formula": "n = m/M",
+    "notes": "Molar mass M."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Molarity",
+    "symbol": "c",
+    "si_unit": "mol/L",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V(solution)",
+    "notes": "Moles of solute per solution volume."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Molality",
+    "symbol": "b",
+    "si_unit": "mol/kg",
+    "dimension": "N M⁻¹",
+    "formula": "b = n(solute)/m(solvent)",
+    "notes": "Moles of solute per kilogram of solvent."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Mass concentration",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Mole fraction",
+    "symbol": "c",
+    "si_unit": "mol/m³",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V",
+    "notes": "Molar concentration."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Chemistry",
+    "name": "pH",
+    "symbol": "pH",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "pH = -log₁₀(aH⁺)",
+    "notes": "Uses hydrogen-ion activity; concentration approximation applies to dilute solutions."
+  },
+  {
+    "field": "Chemistry",
+    "name": "pOH",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Reaction rate",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Equilibrium constant",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Enthalpy",
+    "symbol": "H",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "H = U + pV",
+    "notes": "Total enthalpy; specific form h = u + pv."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Entropy",
+    "symbol": "S",
+    "si_unit": "J/K",
+    "dimension": "ML²T⁻²Θ⁻¹",
+    "formula": "dS = δQᵣₑᵥ/T",
+    "notes": "For a reversible heat transfer."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Gibbs free energy",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Heat capacity",
+    "symbol": "C",
+    "si_unit": "J/K",
+    "dimension": "ML²T⁻²Θ⁻¹",
+    "formula": "C = Q/ΔT",
+    "notes": "For a specified process."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Specific heat capacity",
+    "symbol": "c",
+    "si_unit": "J/(kg·K)",
+    "dimension": "L²T⁻²Θ⁻¹",
+    "formula": "c = Q/(mΔT)",
+    "notes": "For a specified process and temperature range."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Molecular mass",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Molar volume",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Osmotic pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Solubility",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Partial pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Surface tension",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Viscosity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Diffusion coefficient",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Absorbance",
+    "symbol": "A",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "A = log₁₀(I₀/I)",
+    "notes": "Beer–Lambert absorbance definition."
+  },
+  {
+    "field": "Chemistry",
+    "name": "Conductivity",
+    "symbol": "σ",
+    "si_unit": "S/m",
+    "dimension": "M⁻¹L⁻³T³I²",
+    "formula": "σ = 1/ρₑ",
+    "notes": "Electrical conductivity and resistivity."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Length",
+    "symbol": "L",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "A = L × W (rectangle); otherwise measured length",
+    "notes": "Length is a base quantity; its calculation depends on geometry."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Area",
+    "symbol": "A",
+    "si_unit": "m²",
+    "dimension": "L²",
+    "formula": "A = L × W (rectangle); A = πr² (circle)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Volume",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Discharge",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = A v",
+    "notes": "For average velocity normal to flow area."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Velocity",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Acceleration",
+    "symbol": "a",
+    "si_unit": "m/s²",
+    "dimension": "LT⁻²",
+    "formula": "a = Δv / Δt",
+    "notes": "Average acceleration."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Force",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Stress",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Strain",
+    "symbol": "ε",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ε = ΔL/L₀",
+    "notes": "Engineering normal strain."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Young's modulus",
+    "symbol": "E",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "E = σ/ε",
+    "notes": "Within the linear-elastic region."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Shear stress",
+    "symbol": "τ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "τ = F/A",
+    "notes": "Average shear stress on the plane."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Bending moment",
+    "symbol": "M",
+    "si_unit": "N·m",
+    "dimension": "ML²T⁻²",
+    "formula": "M = F × d⊥",
+    "notes": "Moment of force about the section."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Shear force",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Deflection",
+    "symbol": "δ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "δ = PL³/(3EI)",
+    "notes": "Cantilever with end point load; other supports/load cases differ."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Second moment of area",
+    "symbol": "I",
+    "si_unit": "m⁴",
+    "dimension": "L⁴",
+    "formula": "I = ∫ y² dA",
+    "notes": "About the specified axis."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Section modulus",
+    "symbol": "Z",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "Z = I/y_max",
+    "notes": "Elastic section modulus."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Unit weight",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Permeability",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Hydraulic gradient",
+    "symbol": "i",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "i = Δh/L",
+    "notes": "Head loss per flow length."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Reynolds number",
+    "symbol": "Re",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Re = ρvD/μ",
+    "notes": "Characteristic length D; flow regime depends on geometry."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Flow rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Slope",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Civil Engineering",
+    "name": "Factor of safety",
+    "symbol": "FS",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "FS = resisting action/driving action",
+    "notes": "Exact definition depends on failure mode and design code."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Displacement",
+    "symbol": "L",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "A = L × W (rectangle); otherwise measured length",
+    "notes": "Length is a base quantity; its calculation depends on geometry."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Velocity",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Acceleration",
+    "symbol": "a",
+    "si_unit": "m/s²",
+    "dimension": "LT⁻²",
+    "formula": "a = Δv / Δt",
+    "notes": "Average acceleration."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Force",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Torque",
+    "symbol": "τ",
+    "si_unit": "N·m",
+    "dimension": "ML²T⁻²",
+    "formula": "τ = rF sinθ",
+    "notes": "Magnitude for a force applied at lever arm r."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Work",
+    "symbol": "W",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "W = Fd cosθ",
+    "notes": "Constant force; θ is angle between force and displacement."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Stress",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Strain",
+    "symbol": "ε",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ε = ΔL/L₀",
+    "notes": "Engineering normal strain."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Young's modulus",
+    "symbol": "E",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "E = σ/ε",
+    "notes": "Within the linear-elastic region."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Shear modulus",
+    "symbol": "G",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "G = τ/γ",
+    "notes": "Linear elastic shear response."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Poisson's ratio",
+    "symbol": "ν",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ν = -ε_transverse/ε_axial",
+    "notes": "For uniaxial loading in the elastic range."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Specific volume",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Flow rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Mass flow rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Volumetric flow rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = Av",
+    "notes": "For mean flow velocity."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Viscosity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Kinematic viscosity",
+    "symbol": "ν",
+    "si_unit": "m²/s",
+    "dimension": "L²T⁻¹",
+    "formula": "ν = μ/ρ",
+    "notes": "Dynamic viscosity divided by density."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Heat transfer rate",
+    "symbol": "Q̇",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "Q̇ = Q/t",
+    "notes": "Average heat transfer rate."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Thermal conductivity",
+    "symbol": "k",
+    "si_unit": "W/(m·K)",
+    "dimension": "MLT⁻³Θ⁻¹",
+    "formula": "q'' = -k(dT/dx)",
+    "notes": "Fourier's law, one-dimensional form."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Efficiency",
+    "symbol": "η",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "η = useful output/input × 100%",
+    "notes": "Use consistent input/output quantities."
+  },
+  {
+    "field": "Mechanical Engineering",
+    "name": "Angular velocity",
+    "symbol": "ω",
+    "si_unit": "rad/s",
+    "dimension": "T⁻¹",
+    "formula": "ω = Δθ/Δt",
+    "notes": "Average angular velocity."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Voltage",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Current",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Resistance",
+    "symbol": "R",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "R = V/I",
+    "notes": "Ohm's law for an ohmic element."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Conductance",
+    "symbol": "G",
+    "si_unit": "S",
+    "dimension": "M⁻¹L⁻²T³I²",
+    "formula": "G = 1/R",
+    "notes": "For a resistive element."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Charge",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Capacitance",
+    "symbol": "C",
+    "si_unit": "F",
+    "dimension": "M⁻¹L⁻²T⁴I²",
+    "formula": "C = Q/V",
+    "notes": "Capacitance definition."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Inductance",
+    "symbol": "L",
+    "si_unit": "H",
+    "dimension": "ML²T⁻²I⁻²",
+    "formula": "V = L(di/dt)",
+    "notes": "Ideal inductor; passive sign convention."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Impedance",
+    "symbol": "Z",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "Z = V/I",
+    "notes": "AC phasor ratio."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Reactance",
+    "symbol": "X",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "X_L = 2πfL; X_C = 1/(2πfC)",
+    "notes": "Ideal inductor and capacitor."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Admittance",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Period",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Power factor",
+    "symbol": "PF",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "PF = P/S = cosφ (sinusoidal)",
+    "notes": "For sinusoidal steady-state conditions."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Apparent power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Active power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Reactive power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Energy consumption",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Electric field strength",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Current density",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Resistivity",
+    "symbol": "ρₑ",
+    "si_unit": "Ω·m",
+    "dimension": "ML³T⁻³I⁻²",
+    "formula": "ρₑ = RA/L",
+    "notes": "Uniform conductor."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Conductivity",
+    "symbol": "σ",
+    "si_unit": "S/m",
+    "dimension": "M⁻¹L⁻³T³I²",
+    "formula": "σ = 1/ρₑ",
+    "notes": "Electrical conductivity and resistivity."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Magnetic flux",
+    "symbol": "Φ",
+    "si_unit": "Wb",
+    "dimension": "ML²T⁻²I⁻¹",
+    "formula": "Φ = BA cosθ",
+    "notes": "Uniform magnetic field over a flat area."
+  },
+  {
+    "field": "Electrical Engineering",
+    "name": "Magnetic flux density",
+    "symbol": "B",
+    "si_unit": "T",
+    "dimension": "MT⁻²I⁻¹",
+    "formula": "B = Φ/A",
+    "notes": "Uniform field normal to area."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Voltage",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Current",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Resistance",
+    "symbol": "R",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "R = V/I",
+    "notes": "Ohm's law for an ohmic element."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Capacitance",
+    "symbol": "C",
+    "si_unit": "F",
+    "dimension": "M⁻¹L⁻²T⁴I²",
+    "formula": "C = Q/V",
+    "notes": "Capacitance definition."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Inductance",
+    "symbol": "L",
+    "si_unit": "H",
+    "dimension": "ML²T⁻²I⁻²",
+    "formula": "V = L(di/dt)",
+    "notes": "Ideal inductor; passive sign convention."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Impedance",
+    "symbol": "Z",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "Z = V/I",
+    "notes": "AC phasor ratio."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Reactance",
+    "symbol": "X",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "X_L = 2πfL; X_C = 1/(2πfC)",
+    "notes": "Ideal inductor and capacitor."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Period",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Wavelength",
+    "symbol": "λ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "λ = v/f",
+    "notes": "For a periodic wave."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Gain",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Voltage gain",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Current gain",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Power gain",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Bandwidth",
+    "symbol": "B",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "B = f_high - f_low",
+    "notes": "Frequency bandwidth."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Rise time",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Fall time",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Slew rate",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Noise figure",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Signal-to-noise ratio",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Input power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Output power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Cutoff frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Resonant frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Electronics Engineering",
+    "name": "Quality factor",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Mass flow rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Molar flow rate",
+    "symbol": "n",
+    "si_unit": "mol",
+    "dimension": "N",
+    "formula": "n = m/M",
+    "notes": "Molar mass M."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Volumetric flow rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = Av",
+    "notes": "For mean flow velocity."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Specific gravity",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Viscosity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Kinematic viscosity",
+    "symbol": "ν",
+    "si_unit": "m²/s",
+    "dimension": "L²T⁻¹",
+    "formula": "ν = μ/ρ",
+    "notes": "Dynamic viscosity divided by density."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Diffusion coefficient",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Thermal conductivity",
+    "symbol": "k",
+    "si_unit": "W/(m·K)",
+    "dimension": "MLT⁻³Θ⁻¹",
+    "formula": "q'' = -k(dT/dx)",
+    "notes": "Fourier's law, one-dimensional form."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Heat capacity",
+    "symbol": "C",
+    "si_unit": "J/K",
+    "dimension": "ML²T⁻²Θ⁻¹",
+    "formula": "C = Q/ΔT",
+    "notes": "For a specified process."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Heat transfer rate",
+    "symbol": "Q̇",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "Q̇ = Q/t",
+    "notes": "Average heat transfer rate."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Temperature",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Reynolds number",
+    "symbol": "Re",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Re = ρvD/μ",
+    "notes": "Characteristic length D; flow regime depends on geometry."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Prandtl number",
+    "symbol": "Pr",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Pr = μc_p/k",
+    "notes": "Fluid thermal property ratio."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Sherwood number",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Nusselt number",
+    "symbol": "Nu",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Nu = hL_c/k",
+    "notes": "Convection heat transfer dimensionless group."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Mass fraction",
+    "symbol": "c",
+    "si_unit": "mol/m³",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V",
+    "notes": "Molar concentration."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Mole fraction",
+    "symbol": "c",
+    "si_unit": "mol/m³",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V",
+    "notes": "Molar concentration."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Molarity",
+    "symbol": "c",
+    "si_unit": "mol/L",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V(solution)",
+    "notes": "Moles of solute per solution volume."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Conversion",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Yield",
+    "symbol": "Y",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Y = good output/total input × 100%",
+    "notes": "Manufacturing yield."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Selectivity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Residence time",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Chemical Engineering",
+    "name": "Pressure drop",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Thrust",
+    "symbol": "T",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "T = ṁ(Vₑ - V₀) + (pₑ-p₀)Aₑ",
+    "notes": "Simplified one-dimensional thrust equation."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Lift",
+    "symbol": "L",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "L = ½ρv²S C_L",
+    "notes": "Aerodynamic lift equation."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Drag",
+    "symbol": "D",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "D = ½ρv²S C_D",
+    "notes": "Aerodynamic drag equation."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Weight",
+    "symbol": "W",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "W = mg",
+    "notes": "g is gravitational acceleration."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Mass",
+    "symbol": "m",
+    "si_unit": "kg",
+    "dimension": "M",
+    "formula": "m = ρV",
+    "notes": "ρ is density and V is volume."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Velocity",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Acceleration",
+    "symbol": "a",
+    "si_unit": "m/s²",
+    "dimension": "LT⁻²",
+    "formula": "a = Δv / Δt",
+    "notes": "Average acceleration."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Mach number",
+    "symbol": "Ma",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Ma = V/a",
+    "notes": "Velocity divided by local speed of sound."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Dynamic pressure",
+    "symbol": "q",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "q = ½ρv²",
+    "notes": "Incompressible-flow dynamic pressure."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Static pressure",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Altitude",
+    "symbol": "h",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "h = z - z₀",
+    "notes": "Height relative to a selected datum."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Range",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Endurance",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Specific impulse",
+    "symbol": "Isp",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "Isp = thrust/(ṁg₀)",
+    "notes": "Rocket propulsion definition."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Wing loading",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Aspect ratio",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Lift coefficient",
+    "symbol": "C_L",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "C_L = L/(½ρV²S)",
+    "notes": "Aerodynamic coefficient."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Drag coefficient",
+    "symbol": "C_D",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "C_D = D/(½ρV²S)",
+    "notes": "Aerodynamic coefficient."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Reynolds number",
+    "symbol": "Re",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Re = ρvD/μ",
+    "notes": "Characteristic length D; flow regime depends on geometry."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Angle of attack",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Wavelength",
+    "symbol": "λ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "λ = v/f",
+    "notes": "For a periodic wave."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Angular velocity",
+    "symbol": "ω",
+    "si_unit": "rad/s",
+    "dimension": "T⁻¹",
+    "formula": "ω = Δθ/Δt",
+    "notes": "Average angular velocity."
+  },
+  {
+    "field": "Aerospace Engineering",
+    "name": "Rate of climb",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Mass concentration",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Volume concentration",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "pH",
+    "symbol": "pH",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "pH = -log₁₀(aH⁺)",
+    "notes": "Uses hydrogen-ion activity; concentration approximation applies to dilute solutions."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Turbidity",
+    "symbol": "—",
+    "si_unit": "NTU or FNU",
+    "dimension": "context-dependent",
+    "formula": "No universal conversion formula",
+    "notes": "Measured using a calibrated nephelometric method."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Biochemical oxygen demand",
+    "symbol": "BOD",
+    "si_unit": "mg/L",
+    "dimension": "ML⁻³",
+    "formula": "BOD = (D₁-D₂) × dilution factor",
+    "notes": "Simplified test calculation; method-specific corrections may apply."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Chemical oxygen demand",
+    "symbol": "COD",
+    "si_unit": "mg/L",
+    "dimension": "ML⁻³",
+    "formula": "COD = oxygen equivalent consumed / sample volume",
+    "notes": "Determined by a specified laboratory method."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Dissolved oxygen",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Flow rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Mass flow rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Emission rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Air velocity",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Temperature",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Humidity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Relative humidity",
+    "symbol": "c",
+    "si_unit": "mol/m³",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V",
+    "notes": "Molar concentration."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Noise level",
+    "symbol": "L",
+    "si_unit": "dB",
+    "dimension": "1",
+    "formula": "L_p = 20log₁₀(p_rms/p₀)",
+    "notes": "Sound pressure level, reference p₀ = 20 μPa in air."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Sound pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Sound intensity",
+    "symbol": "q''",
+    "si_unit": "W/m²",
+    "dimension": "MT⁻³",
+    "formula": "q'' = Q̇/A",
+    "notes": "Heat transfer rate per area."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Permeability",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Porosity",
+    "symbol": "n",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "n = V_void/V_total",
+    "notes": "Often expressed as a percentage."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Hydraulic conductivity",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Radiation dose",
+    "symbol": "D",
+    "si_unit": "Gy",
+    "dimension": "L²T⁻²",
+    "formula": "D = energy imparted/mass",
+    "notes": "Absorbed dose."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Absorbance",
+    "symbol": "A",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "A = log₁₀(I₀/I)",
+    "notes": "Beer–Lambert absorbance definition."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Conductivity",
+    "symbol": "σ",
+    "si_unit": "S/m",
+    "dimension": "M⁻¹L⁻³T³I²",
+    "formula": "σ = 1/ρₑ",
+    "notes": "Electrical conductivity and resistivity."
+  },
+  {
+    "field": "Environmental Engineering",
+    "name": "Total dissolved solids",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Blood pressure",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Volumetric flow rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = Av",
+    "notes": "For mean flow velocity."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Mass flow rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Heart rate",
+    "symbol": "HR",
+    "si_unit": "beats/min",
+    "dimension": "T⁻¹",
+    "formula": "HR = beats counted / time × 60",
+    "notes": "If time is measured in seconds."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Electrical potential",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Current",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Resistance",
+    "symbol": "R",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "R = V/I",
+    "notes": "Ohm's law for an ohmic element."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Impedance",
+    "symbol": "Z",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "Z = V/I",
+    "notes": "AC phasor ratio."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Capacitance",
+    "symbol": "C",
+    "si_unit": "F",
+    "dimension": "M⁻¹L⁻²T⁴I²",
+    "formula": "C = Q/V",
+    "notes": "Capacitance definition."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Charge",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Temperature",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Heat transfer rate",
+    "symbol": "Q̇",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "Q̇ = Q/t",
+    "notes": "Average heat transfer rate."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Concentration",
+    "symbol": "c",
+    "si_unit": "mol/m³",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V",
+    "notes": "Molar concentration."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Mass concentration",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Molarity",
+    "symbol": "c",
+    "si_unit": "mol/L",
+    "dimension": "N L⁻³",
+    "formula": "c = n/V(solution)",
+    "notes": "Moles of solute per solution volume."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Diffusion coefficient",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Osmotic pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Strain",
+    "symbol": "ε",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ε = ΔL/L₀",
+    "notes": "Engineering normal strain."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Stress",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Young's modulus",
+    "symbol": "E",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "E = σ/ε",
+    "notes": "Within the linear-elastic region."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Biomedical Engineering",
+    "name": "Radiation dose",
+    "symbol": "D",
+    "si_unit": "Gy",
+    "dimension": "L²T⁻²",
+    "formula": "D = energy imparted/mass",
+    "notes": "Absorbed dose."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Data size",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Bit rate",
+    "symbol": "R_b",
+    "si_unit": "bit/s",
+    "dimension": "T⁻¹",
+    "formula": "R_b = bits transferred / time",
+    "notes": "Gross or net rate should be specified."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Data transfer rate",
+    "symbol": "R_b",
+    "si_unit": "bit/s",
+    "dimension": "T⁻¹",
+    "formula": "R_b = bits transferred / time",
+    "notes": "Gross or net rate should be specified."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Period",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Latency",
+    "symbol": "tₗ",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "latency = arrival time - send time",
+    "notes": "End-to-end or one-way definition must be specified."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Execution time",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Throughput",
+    "symbol": "—",
+    "si_unit": "bit/s or units/s",
+    "dimension": "context-dependent",
+    "formula": "throughput = completed data/work / time",
+    "notes": "Specify whether data throughput or production throughput."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Memory capacity",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Storage capacity",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Clock rate",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Voltage",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Current",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Resistance",
+    "symbol": "R",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "R = V/I",
+    "notes": "Ohm's law for an ohmic element."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Bandwidth",
+    "symbol": "B",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "B = f_high - f_low",
+    "notes": "Frequency bandwidth."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Compression ratio",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Availability",
+    "symbol": "A",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "A = uptime/(uptime + downtime)",
+    "notes": "Steady-state operational availability approximation."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Reliability",
+    "symbol": "R(t)",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "R(t) = P(T > t)",
+    "notes": "Probability of survival without failure to time t."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Speedup",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Efficiency",
+    "symbol": "η",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "η = useful output/input × 100%",
+    "notes": "Use consistent input/output quantities."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Utilization",
+    "symbol": "U",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "U = actual output/capacity × 100%",
+    "notes": "Define capacity and time window."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Error rate",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Computer Science",
+    "name": "Information entropy",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Wavelength",
+    "symbol": "λ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "λ = v/f",
+    "notes": "For a periodic wave."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Period",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Bandwidth",
+    "symbol": "B",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "B = f_high - f_low",
+    "notes": "Frequency bandwidth."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Bit rate",
+    "symbol": "R_b",
+    "si_unit": "bit/s",
+    "dimension": "T⁻¹",
+    "formula": "R_b = bits transferred / time",
+    "notes": "Gross or net rate should be specified."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Symbol rate",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Power density",
+    "symbol": "q''",
+    "si_unit": "W/m²",
+    "dimension": "MT⁻³",
+    "formula": "q'' = Q̇/A",
+    "notes": "Heat transfer rate per area."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Voltage",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Current",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Impedance",
+    "symbol": "Z",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "Z = V/I",
+    "notes": "AC phasor ratio."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Resistance",
+    "symbol": "R",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "R = V/I",
+    "notes": "Ohm's law for an ohmic element."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Capacitance",
+    "symbol": "C",
+    "si_unit": "F",
+    "dimension": "M⁻¹L⁻²T⁴I²",
+    "formula": "C = Q/V",
+    "notes": "Capacitance definition."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Inductance",
+    "symbol": "L",
+    "si_unit": "H",
+    "dimension": "ML²T⁻²I⁻²",
+    "formula": "V = L(di/dt)",
+    "notes": "Ideal inductor; passive sign convention."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Attenuation",
+    "symbol": "A",
+    "si_unit": "dB",
+    "dimension": "1",
+    "formula": "A_dB = 10log₁₀(Pin/Pout)",
+    "notes": "Power ratio."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Gain",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Noise figure",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Signal-to-noise ratio",
+    "symbol": "G",
+    "si_unit": "dimensionless or dB",
+    "dimension": "1",
+    "formula": "G = output/input; G_dB = 10log₁₀(Pout/Pin)",
+    "notes": "Use 20log₁₀ for voltage/current ratios under equal impedance."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Phase",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Angular frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Propagation delay",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Group delay",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Return loss",
+    "symbol": "A",
+    "si_unit": "dB",
+    "dimension": "1",
+    "formula": "A_dB = 10log₁₀(Pin/Pout)",
+    "notes": "Power ratio."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "VSWR",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Telecommunications",
+    "name": "Electric field strength",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Moisture content",
+    "symbol": "w",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "w = mass of water/mass of dry soil",
+    "notes": "Usually expressed as a percentage."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Void ratio",
+    "symbol": "e",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "e = V_void/V_solids",
+    "notes": "Soil mechanics definition."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Porosity",
+    "symbol": "n",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "n = V_void/V_total",
+    "notes": "Often expressed as a percentage."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Degree of saturation",
+    "symbol": "S_r",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "S_r = V_water/V_void",
+    "notes": "Often expressed as a percentage."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Bulk density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Dry density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Unit weight",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Specific gravity",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Permeability",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Hydraulic conductivity",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Hydraulic gradient",
+    "symbol": "i",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "i = Δh/L",
+    "notes": "Head loss per flow length."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Shear strength",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Cohesion",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Friction angle",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Effective stress",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Total stress",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Pore water pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Settlement",
+    "symbol": "δ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "δ = PL³/(3EI)",
+    "notes": "Cantilever with end point load; other supports/load cases differ."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Consolidation coefficient",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Plasticity index",
+    "symbol": "w",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "w = mass of water/mass of dry soil",
+    "notes": "Usually expressed as a percentage."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Liquid limit",
+    "symbol": "w",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "w = mass of water/mass of dry soil",
+    "notes": "Usually expressed as a percentage."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Plastic limit",
+    "symbol": "w",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "w = mass of water/mass of dry soil",
+    "notes": "Usually expressed as a percentage."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Compaction",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Bearing capacity",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Geotechnical Engineering",
+    "name": "Factor of safety",
+    "symbol": "FS",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "FS = resisting action/driving action",
+    "notes": "Exact definition depends on failure mode and design code."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Load",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Force",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Stress",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Strain",
+    "symbol": "ε",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ε = ΔL/L₀",
+    "notes": "Engineering normal strain."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Bending moment",
+    "symbol": "M",
+    "si_unit": "N·m",
+    "dimension": "ML²T⁻²",
+    "formula": "M = F × d⊥",
+    "notes": "Moment of force about the section."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Shear force",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Torsion",
+    "symbol": "τ",
+    "si_unit": "N·m",
+    "dimension": "ML²T⁻²",
+    "formula": "τ = rF sinθ",
+    "notes": "Magnitude for a force applied at lever arm r."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Deflection",
+    "symbol": "δ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "δ = PL³/(3EI)",
+    "notes": "Cantilever with end point load; other supports/load cases differ."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Displacement",
+    "symbol": "L",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "A = L × W (rectangle); otherwise measured length",
+    "notes": "Length is a base quantity; its calculation depends on geometry."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Rotation",
+    "symbol": "θ",
+    "si_unit": "rad",
+    "dimension": "dimensionless",
+    "formula": "θ = arc length/radius",
+    "notes": "Plane angle in radians."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Curvature",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Stiffness",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Flexural rigidity",
+    "symbol": "τ",
+    "si_unit": "N·m",
+    "dimension": "ML²T⁻²",
+    "formula": "τ = rF sinθ",
+    "notes": "Magnitude for a force applied at lever arm r."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Second moment of area",
+    "symbol": "I",
+    "si_unit": "m⁴",
+    "dimension": "L⁴",
+    "formula": "I = ∫ y² dA",
+    "notes": "About the specified axis."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Section modulus",
+    "symbol": "Z",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "Z = I/y_max",
+    "notes": "Elastic section modulus."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Young's modulus",
+    "symbol": "E",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "E = σ/ε",
+    "notes": "Within the linear-elastic region."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Shear modulus",
+    "symbol": "G",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "G = τ/γ",
+    "notes": "Linear elastic shear response."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Poisson's ratio",
+    "symbol": "ν",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ν = -ε_transverse/ε_axial",
+    "notes": "For uniaxial loading in the elastic range."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Buckling load",
+    "symbol": "F",
+    "si_unit": "N",
+    "dimension": "MLT⁻²",
+    "formula": "F = ma",
+    "notes": "Newton's second law."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Slenderness ratio",
+    "symbol": "FS",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "FS = resisting action/driving action",
+    "notes": "Exact definition depends on failure mode and design code."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Natural frequency",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Damping ratio",
+    "symbol": "FS",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "FS = resisting action/driving action",
+    "notes": "Exact definition depends on failure mode and design code."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Structural Engineering",
+    "name": "Factor of safety",
+    "symbol": "FS",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "FS = resisting action/driving action",
+    "notes": "Exact definition depends on failure mode and design code."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Productivity",
+    "symbol": "P",
+    "si_unit": "units/time",
+    "dimension": "context-dependent",
+    "formula": "productivity = output/input",
+    "notes": "Define the output and input basis."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Production rate",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Cycle time",
+    "symbol": "CT",
+    "si_unit": "s or min",
+    "dimension": "T",
+    "formula": "cycle time = elapsed production time/units produced",
+    "notes": "Average cycle time."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Lead time",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Takt time",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Throughput",
+    "symbol": "—",
+    "si_unit": "bit/s or units/s",
+    "dimension": "context-dependent",
+    "formula": "throughput = completed data/work / time",
+    "notes": "Specify whether data throughput or production throughput."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Capacity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Utilization",
+    "symbol": "U",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "U = actual output/capacity × 100%",
+    "notes": "Define capacity and time window."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Efficiency",
+    "symbol": "η",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "η = useful output/input × 100%",
+    "notes": "Use consistent input/output quantities."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Availability",
+    "symbol": "A",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "A = uptime/(uptime + downtime)",
+    "notes": "Steady-state operational availability approximation."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Reliability",
+    "symbol": "R(t)",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "R(t) = P(T > t)",
+    "notes": "Probability of survival without failure to time t."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Defect rate",
+    "symbol": "Y",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Y = good output/total input × 100%",
+    "notes": "Manufacturing yield."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Yield",
+    "symbol": "Y",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Y = good output/total input × 100%",
+    "notes": "Manufacturing yield."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Work in process",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Inventory turnover",
+    "symbol": "f",
+    "si_unit": "Hz",
+    "dimension": "T⁻¹",
+    "formula": "f = 1/T",
+    "notes": "T is period."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Downtime",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Mean time between failures",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Mean time to repair",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Labor hours",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Cost per unit",
+    "symbol": "P",
+    "si_unit": "units/time",
+    "dimension": "context-dependent",
+    "formula": "productivity = output/input",
+    "notes": "Define the output and input basis."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Demand rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = volume/time",
+    "notes": "Volumetric flow rate."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Queue length",
+    "symbol": "L",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "A = L × W (rectangle); otherwise measured length",
+    "notes": "Length is a base quantity; its calculation depends on geometry."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Waiting time",
+    "symbol": "t",
+    "si_unit": "s",
+    "dimension": "T",
+    "formula": "t = distance / speed",
+    "notes": "For constant speed."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "OEE",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Industrial Engineering",
+    "name": "Process capability index",
+    "symbol": "FS",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "FS = resisting action/driving action",
+    "notes": "Exact definition depends on failure mode and design code."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Temperature",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Heat",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Heat capacity",
+    "symbol": "C",
+    "si_unit": "J/K",
+    "dimension": "ML²T⁻²Θ⁻¹",
+    "formula": "C = Q/ΔT",
+    "notes": "For a specified process."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Specific heat capacity",
+    "symbol": "c",
+    "si_unit": "J/(kg·K)",
+    "dimension": "L²T⁻²Θ⁻¹",
+    "formula": "c = Q/(mΔT)",
+    "notes": "For a specified process and temperature range."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Heat transfer rate",
+    "symbol": "Q̇",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "Q̇ = Q/t",
+    "notes": "Average heat transfer rate."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Heat flux",
+    "symbol": "q''",
+    "si_unit": "W/m²",
+    "dimension": "MT⁻³",
+    "formula": "q'' = Q̇/A",
+    "notes": "Heat transfer rate per area."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Thermal conductivity",
+    "symbol": "k",
+    "si_unit": "W/(m·K)",
+    "dimension": "MLT⁻³Θ⁻¹",
+    "formula": "q'' = -k(dT/dx)",
+    "notes": "Fourier's law, one-dimensional form."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Thermal resistance",
+    "symbol": "R",
+    "si_unit": "Ω",
+    "dimension": "ML²T⁻³I⁻²",
+    "formula": "R = V/I",
+    "notes": "Ohm's law for an ohmic element."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Thermal diffusivity",
+    "symbol": "α",
+    "si_unit": "m²/s",
+    "dimension": "L²T⁻¹",
+    "formula": "α = k/(ρc_p)",
+    "notes": "For homogeneous isotropic material."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Enthalpy",
+    "symbol": "H",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "H = U + pV",
+    "notes": "Total enthalpy; specific form h = u + pv."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Entropy",
+    "symbol": "S",
+    "si_unit": "J/K",
+    "dimension": "ML²T⁻²Θ⁻¹",
+    "formula": "dS = δQᵣₑᵥ/T",
+    "notes": "For a reversible heat transfer."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Internal energy",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Specific volume",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Mass flow rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Thermal expansion coefficient",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Emissivity",
+    "symbol": "ε",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ε = emitted radiation/blackbody emission",
+    "notes": "At specified wavelength and temperature."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Radiative heat flux",
+    "symbol": "q''",
+    "si_unit": "W/m²",
+    "dimension": "MT⁻³",
+    "formula": "q'' = Q̇/A",
+    "notes": "Heat transfer rate per area."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Convection coefficient",
+    "symbol": "k",
+    "si_unit": "W/(m·K)",
+    "dimension": "MLT⁻³Θ⁻¹",
+    "formula": "q'' = -k(dT/dx)",
+    "notes": "Fourier's law, one-dimensional form."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Prandtl number",
+    "symbol": "Pr",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Pr = μc_p/k",
+    "notes": "Fluid thermal property ratio."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Nusselt number",
+    "symbol": "Nu",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Nu = hL_c/k",
+    "notes": "Convection heat transfer dimensionless group."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Reynolds number",
+    "symbol": "Re",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Re = ρvD/μ",
+    "notes": "Characteristic length D; flow regime depends on geometry."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "COP",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Thermal Engineering",
+    "name": "Thermal efficiency",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Pressure",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Specific weight",
+    "symbol": "p",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "p = F/A",
+    "notes": "Normal force per area."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Specific gravity",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Dynamic viscosity",
+    "symbol": "μ",
+    "si_unit": "Pa·s",
+    "dimension": "ML⁻¹T⁻¹",
+    "formula": "τ = μ(du/dy)",
+    "notes": "Newtonian fluid constitutive relation."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Kinematic viscosity",
+    "symbol": "ν",
+    "si_unit": "m²/s",
+    "dimension": "L²T⁻¹",
+    "formula": "ν = μ/ρ",
+    "notes": "Dynamic viscosity divided by density."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Velocity",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Acceleration",
+    "symbol": "a",
+    "si_unit": "m/s²",
+    "dimension": "LT⁻²",
+    "formula": "a = Δv / Δt",
+    "notes": "Average acceleration."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Volumetric flow rate",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = Av",
+    "notes": "For mean flow velocity."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Mass flow rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Discharge",
+    "symbol": "Q",
+    "si_unit": "m³/s",
+    "dimension": "L³T⁻¹",
+    "formula": "Q = A v",
+    "notes": "For average velocity normal to flow area."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Reynolds number",
+    "symbol": "Re",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Re = ρvD/μ",
+    "notes": "Characteristic length D; flow regime depends on geometry."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Froude number",
+    "symbol": "Fr",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Fr = V/√(gL)",
+    "notes": "Free-surface flow characteristic ratio."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Mach number",
+    "symbol": "Ma",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "Ma = V/a",
+    "notes": "Velocity divided by local speed of sound."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Head",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Head loss",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Hydraulic gradient",
+    "symbol": "i",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "i = Δh/L",
+    "notes": "Head loss per flow length."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Shear stress",
+    "symbol": "τ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "τ = F/A",
+    "notes": "Average shear stress on the plane."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Surface tension",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Capillary rise",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Drag force",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Lift force",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Pressure gradient",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Vorticity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Fluid Mechanics",
+    "name": "Stream function",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Electrical energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Thermal energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Irradiance",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Irradiation",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Efficiency",
+    "symbol": "η",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "η = useful output/input × 100%",
+    "notes": "Use consistent input/output quantities."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Capacity factor",
+    "symbol": "CF",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "CF = actual energy/(rated power × time)",
+    "notes": "For the selected reporting period."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Performance ratio",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "State of charge",
+    "symbol": "SoC",
+    "si_unit": "%",
+    "dimension": "1",
+    "formula": "SoC = stored energy/usable capacity × 100%",
+    "notes": "Battery estimate depends on measurement method."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Depth of discharge",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Round-trip efficiency",
+    "symbol": "η_RTE",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "η_RTE = energy discharged/energy charged × 100%",
+    "notes": "Use consistent AC or DC measurement boundary."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Voltage",
+    "symbol": "V",
+    "si_unit": "V",
+    "dimension": "ML²T⁻³I⁻¹",
+    "formula": "V = W/Q",
+    "notes": "Potential difference is work per unit charge."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Current",
+    "symbol": "I",
+    "si_unit": "A",
+    "dimension": "I",
+    "formula": "I = Q/t",
+    "notes": "Rate of flow of charge."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Power factor",
+    "symbol": "PF",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "PF = P/S = cosφ (sinusoidal)",
+    "notes": "For sinusoidal steady-state conditions."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Apparent power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Active power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Reactive power",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Heat rate",
+    "symbol": "P",
+    "si_unit": "W",
+    "dimension": "ML²T⁻³",
+    "formula": "P = W/t",
+    "notes": "Rate of doing work."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Fuel consumption",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Specific energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Energy density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Mass flow rate",
+    "symbol": "ṁ",
+    "si_unit": "kg/s",
+    "dimension": "MT⁻¹",
+    "formula": "ṁ = ρQ",
+    "notes": "For density ρ and volumetric flow Q."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Emissions intensity",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Energy Engineering",
+    "name": "Levelized cost of energy",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Density",
+    "symbol": "ρ",
+    "si_unit": "kg/m³",
+    "dimension": "ML⁻³",
+    "formula": "ρ = m/V",
+    "notes": "Mass per unit volume."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Hardness",
+    "symbol": "—",
+    "si_unit": "Pa or scale",
+    "dimension": "context-dependent",
+    "formula": "No single universal formula",
+    "notes": "Depends on test method (Brinell, Vickers, Rockwell, etc.)."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Tensile strength",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Yield strength",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Ultimate strength",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Stress",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Strain",
+    "symbol": "ε",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ε = ΔL/L₀",
+    "notes": "Engineering normal strain."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Young's modulus",
+    "symbol": "E",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "E = σ/ε",
+    "notes": "Within the linear-elastic region."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Shear modulus",
+    "symbol": "G",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "G = τ/γ",
+    "notes": "Linear elastic shear response."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Bulk modulus",
+    "symbol": "K",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "K = -V(dp/dV)",
+    "notes": "Isothermal or adiabatic condition must be specified."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Poisson's ratio",
+    "symbol": "ν",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ν = -ε_transverse/ε_axial",
+    "notes": "For uniaxial loading in the elastic range."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Toughness",
+    "symbol": "U_T",
+    "si_unit": "J/m³",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "U_T = energy absorbed/volume",
+    "notes": "Definition depends on test and material response."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Fracture toughness",
+    "symbol": "K_IC",
+    "si_unit": "MPa√m",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "K_IC = Yσ√(πa)",
+    "notes": "Mode-I linear elastic fracture mechanics."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Ductility",
+    "symbol": "ε",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "ε = ΔL/L₀",
+    "notes": "Engineering normal strain."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Brittleness",
+    "symbol": "U_T",
+    "si_unit": "J/m³",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "U_T = energy absorbed/volume",
+    "notes": "Definition depends on test and material response."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Resilience",
+    "symbol": "E",
+    "si_unit": "J",
+    "dimension": "ML²T⁻²",
+    "formula": "Eₖ = ½mv²; Eₚ = mgh",
+    "notes": "Examples: kinetic and gravitational potential energy."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Fatigue strength",
+    "symbol": "σ",
+    "si_unit": "Pa",
+    "dimension": "ML⁻¹T⁻²",
+    "formula": "σ = F/A",
+    "notes": "Normal stress."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Creep rate",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Thermal conductivity",
+    "symbol": "k",
+    "si_unit": "W/(m·K)",
+    "dimension": "MLT⁻³Θ⁻¹",
+    "formula": "q'' = -k(dT/dx)",
+    "notes": "Fourier's law, one-dimensional form."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Specific heat capacity",
+    "symbol": "c",
+    "si_unit": "J/(kg·K)",
+    "dimension": "L²T⁻²Θ⁻¹",
+    "formula": "c = Q/(mΔT)",
+    "notes": "For a specified process and temperature range."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Thermal expansion coefficient",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Electrical resistivity",
+    "symbol": "ρₑ",
+    "si_unit": "Ω·m",
+    "dimension": "ML³T⁻³I⁻²",
+    "formula": "ρₑ = RA/L",
+    "notes": "Uniform conductor."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Electrical conductivity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Diffusivity",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Materials Engineering",
+    "name": "Corrosion rate",
+    "symbol": "v",
+    "si_unit": "m/s",
+    "dimension": "LT⁻¹",
+    "formula": "v = displacement / time",
+    "notes": "Average velocity."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Distance",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Horizontal distance",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Slope distance",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Elevation",
+    "symbol": "z",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "elevation = point height above datum",
+    "notes": "Datum-dependent surveyed quantity."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Reduced level",
+    "symbol": "h",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "h = z - z₀",
+    "notes": "Height relative to a selected datum."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Area",
+    "symbol": "A",
+    "si_unit": "m²",
+    "dimension": "L²",
+    "formula": "A = L × W (rectangle); A = πr² (circle)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Volume",
+    "symbol": "V",
+    "si_unit": "m³",
+    "dimension": "L³",
+    "formula": "V = L × W × H (cuboid)",
+    "notes": "Select the equation for the geometry."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Bearing",
+    "symbol": "θ",
+    "si_unit": "rad",
+    "dimension": "dimensionless",
+    "formula": "θ = arc length/radius",
+    "notes": "Plane angle in radians."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Azimuth",
+    "symbol": "θ",
+    "si_unit": "rad",
+    "dimension": "dimensionless",
+    "formula": "θ = arc length/radius",
+    "notes": "Plane angle in radians."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Angle",
+    "symbol": "θ",
+    "si_unit": "rad",
+    "dimension": "dimensionless",
+    "formula": "θ = arc length/radius",
+    "notes": "Plane angle in radians."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Gradient",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Slope",
+    "symbol": "—",
+    "si_unit": "—",
+    "dimension": "—",
+    "formula": "No single universal formula; see the quantity definition and applicable discipline standard.",
+    "notes": "This quantity is context-dependent. Confirm the measurement convention and governing standard before engineering use."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Coordinate",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Latitude",
+    "symbol": "θ",
+    "si_unit": "rad",
+    "dimension": "dimensionless",
+    "formula": "θ = arc length/radius",
+    "notes": "Plane angle in radians."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Longitude",
+    "symbol": "θ",
+    "si_unit": "rad",
+    "dimension": "dimensionless",
+    "formula": "θ = arc length/radius",
+    "notes": "Plane angle in radians."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Curvature",
+    "symbol": "∇f",
+    "si_unit": "unit-dependent",
+    "dimension": "context-dependent",
+    "formula": "gradient = change in quantity/distance",
+    "notes": "Specify the measured quantity and direction."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Scale factor",
+    "symbol": "FS",
+    "si_unit": "dimensionless",
+    "dimension": "1",
+    "formula": "FS = resisting action/driving action",
+    "notes": "Exact definition depends on failure mode and design code."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Misclosure",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Precision",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Accuracy",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Resolution",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Ground sample distance",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Spatial resolution",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Wavelength",
+    "symbol": "λ",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "λ = v/f",
+    "notes": "For a periodic wave."
+  },
+  {
+    "field": "Surveying & Geomatics",
+    "name": "Position uncertainty",
+    "symbol": "d",
+    "si_unit": "m",
+    "dimension": "L",
+    "formula": "d = √((x₂-x₁)²+(y₂-y₁)²)",
+    "notes": "Euclidean distance in a Cartesian plane."
+  }
+]

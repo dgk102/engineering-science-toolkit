@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "understanding-si-units-and-physical-quantities",
+    "title": "Understanding SI Units and Physical Quantities",
+    "description": "Learn how physical quantities, SI base units and derived units work, with practical engineering examples.",
+    "category": "Fundamentals",
+    "read_time": "6 min",
+    "intro": "A physical quantity is a measurable property expressed as a numerical value multiplied by a unit. Consistent units are essential in engineering calculations because they make equations interpretable and help reveal mistakes.",
+    "sections": [
+      [
+        "Physical quantity = number × unit",
+        "For example, a length of 2.5 metres is a physical quantity. The number 2.5 describes the magnitude, while metre (m) identifies the unit."
+      ],
+      [
+        "Base and derived units",
+        "The SI system defines seven base units: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol) and candela (cd). Derived units are formed from combinations of base units. A newton is kg·m/s²; a pascal is N/m²."
+      ],
+      [
+        "Why unit consistency matters",
+        "Before substituting values into an equation, convert them to a consistent unit system. Mixing millimetres and metres or kilowatts and watts without conversion can produce errors by factors of 1,000 or more."
+      ],
+      [
+        "Worked example: convert a length",
+        "Convert 2500 mm to metres. Since 1000 mm = 1 m, divide by 1000: 2500 mm ÷ 1000 = 2.5 m."
+      ],
+      [
+        "Practical checks",
+        "Write units beside every input, check that both sides of an equation have the same dimensions, and round only at the end of a calculation."
+      ]
+    ],
+    "related": [
+      "Length",
+      "Area",
+      "Mass",
+      "Force",
+      "Power",
+      "Pressure"
+    ]
+  },
+  {
+    "slug": "dimensional-analysis-engineering-calculations",
+    "title": "Dimensional Analysis: Checking Engineering Equations",
+    "description": "Understand dimensional homogeneity and use unit dimensions to identify incompatible equations and conversions.",
+    "category": "Engineering methods",
+    "read_time": "7 min",
+    "intro": "Dimensional analysis uses the physical dimensions of quantities—such as length, mass and time—to test whether equations are dimensionally consistent. It is a powerful checking method, but it cannot prove that an equation is physically correct.",
+    "sections": [
+      [
+        "What is dimensional homogeneity?",
+        "A physically meaningful equation must have matching dimensions on both sides. Terms that are added or subtracted must also have compatible dimensions."
+      ],
+      [
+        "Example: force",
+        "Newton's second law is F = m a. Mass has dimension M and acceleration has dimension L T⁻². Therefore force has dimension M L T⁻², consistent with the newton (kg·m/s²)."
+      ],
+      [
+        "Example: pressure",
+        "Pressure is force divided by area. Its dimensions are (M L T⁻²) / L² = M L⁻¹ T⁻², consistent with pascal (Pa)."
+      ],
+      [
+        "Worked example: detect a mismatch",
+        "Suppose someone writes distance = speed + time. Speed has dimensions L/T and time has dimensions T. These cannot be added, so the expression is dimensionally invalid."
+      ],
+      [
+        "Limitations",
+        "Dimensional consistency does not determine numerical constants, prove an assumed physical model, or validate boundary conditions. An incorrect equation can still be dimensionally homogeneous."
+      ]
+    ],
+    "related": [
+      "Length",
+      "Force",
+      "Pressure",
+      "Stress",
+      "Flow rate"
+    ]
+  },
+  {
+    "slug": "ohms-law-voltage-current-resistance",
+    "title": "Ohm’s Law Explained: Voltage, Current and Resistance",
+    "description": "Learn the relationship V = IR, how to rearrange Ohm’s law and solve a worked circuit example.",
+    "category": "Electrical engineering",
+    "read_time": "6 min",
+    "intro": "Ohm’s law relates voltage, current and resistance for an ohmic element under conditions where its resistance is approximately constant. It is a foundational relationship for basic circuit calculations.",
+    "sections": [
+      [
+        "The equation",
+        "Ohm’s law is V = I × R, where V is voltage in volts (V), I is current in amperes (A), and R is resistance in ohms (Ω)."
+      ],
+      [
+        "Rearranging the equation",
+        "Current can be calculated as I = V/R. Resistance can be calculated as R = V/I. Check that the denominator is not zero."
+      ],
+      [
+        "Worked example",
+        "A resistor has 12 V across it and a resistance of 4 Ω. Current is I = 12/4 = 3 A."
+      ],
+      [
+        "Power relationship",
+        "For a resistive DC load, P = V I. Combining this with Ohm’s law gives P = I²R and P = V²/R."
+      ],
+      [
+        "Engineering considerations",
+        "Real components may heat up, and resistance can vary with temperature. AC circuits with reactive components require impedance and phase relationships rather than a simple resistive model."
+      ]
+    ],
+    "related": [
+      "Voltage",
+      "Current",
+      "Resistance",
+      "Power"
+    ]
+  },
+  {
+    "slug": "three-phase-electrical-power-calculation",
+    "title": "Three-Phase Electrical Power: Formula and Worked Example",
+    "description": "Calculate balanced three-phase real power from line voltage, line current and power factor.",
+    "category": "Electrical engineering",
+    "read_time": "7 min",
+    "intro": "Three-phase systems are widely used in industrial power distribution. For a balanced sinusoidal three-phase system, real power can be calculated using line-to-line voltage, line current and power factor.",
+    "sections": [
+      [
+        "The balanced three-phase equation",
+        "P = √3 × V_L × I_L × cosφ. P is real power in watts, V_L is line-to-line RMS voltage, I_L is line current, and cosφ is the displacement power factor."
+      ],
+      [
+        "Worked example",
+        "For a balanced 400 V system carrying 10 A at 0.90 power factor: P = 1.732 × 400 × 10 × 0.90 = 6235 W, approximately 6.24 kW."
+      ],
+      [
+        "Apparent and reactive power",
+        "Apparent power is S = √3 V_L I_L and is measured in volt-amperes (VA). For sinusoidal conditions, reactive power is Q = √3 V_L I_L sinφ and is measured in var."
+      ],
+      [
+        "Input checks",
+        "Use RMS line-to-line voltage and line current consistently. Power factor must be between 0 and 1 for the magnitude-only input used in a basic calculator."
+      ],
+      [
+        "Limitations",
+        "The simple expression assumes a balanced system and sinusoidal waveforms. Unbalanced loads, harmonics and distorted waveforms require more detailed analysis and appropriate measurement definitions."
+      ]
+    ],
+    "related": [
+      "Voltage",
+      "Current",
+      "Power"
+    ]
+  },
+  {
+    "slug": "normal-stress-calculation",
+    "title": "Normal Stress: Formula, Units and Worked Example",
+    "description": "Understand average normal stress and calculate axial stress from force and cross-sectional area.",
+    "category": "Mechanical and civil engineering",
+    "read_time": "6 min",
+    "intro": "Normal stress describes the intensity of internal force acting perpendicular to a cross-section. The elementary average-stress equation is useful for introductory axial loading calculations.",
+    "sections": [
+      [
+        "The equation",
+        "Average normal stress is σ = F/A, where F is axial force in newtons and A is cross-sectional area in square metres. The SI unit is pascal (Pa), equivalent to N/m²."
+      ],
+      [
+        "Worked example",
+        "A member carries an axial tensile force of 10 kN and has a cross-sectional area of 100 mm². Convert area: 100 mm² = 1 × 10⁻⁴ m². Stress = 10,000 / 0.0001 = 100 MPa."
+      ],
+      [
+        "Tension and compression",
+        "The sign convention depends on the adopted structural or mechanics convention. Tensile and compressive stresses should be distinguished in reports."
+      ],
+      [
+        "Assumptions and limitations",
+        "The average formula does not calculate local stress concentrations and does not check buckling, fatigue, fracture, connections or serviceability."
+      ],
+      [
+        "Design use",
+        "Compare calculated stresses with the applicable material properties and design-code resistance using the required load combinations, safety factors and limit-state checks."
+      ]
+    ],
+    "related": [
+      "Force",
+      "Area",
+      "Stress",
+      "Pressure"
+    ]
+  },
+  {
+    "slug": "volumetric-flow-rate-equation",
+    "title": "Volumetric Flow Rate: Equation and Worked Example",
+    "description": "Calculate volumetric flow rate using cross-sectional area and average fluid velocity.",
+    "category": "Fluid mechanics",
+    "read_time": "6 min",
+    "intro": "Volumetric flow rate is the volume of fluid passing through a cross-section per unit time. For a flow with a known cross-sectional average velocity, it can be estimated from area multiplied by velocity.",
+    "sections": [
+      [
+        "The equation",
+        "Q = A × v, where Q is volumetric flow rate (m³/s), A is flow area (m²), and v is cross-sectional average velocity (m/s)."
+      ],
+      [
+        "Worked example",
+        "A pipe has an internal diameter of 0.20 m and average velocity of 2 m/s. Area = πD²/4 = 0.03142 m². Flow rate = 0.03142 × 2 = 0.06283 m³/s, or about 62.8 L/s."
+      ],
+      [
+        "Area of a circular pipe",
+        "For internal diameter D, the flow area is A = πD²/4. Use the internal diameter, not the nominal pipe size."
+      ],
+      [
+        "Practical considerations",
+        "Velocity profiles are generally non-uniform. The velocity in Q = A v should represent the cross-sectional average. Flow regime, fittings, losses and system curves matter for full hydraulic design."
+      ],
+      [
+        "Unit check",
+        "Area has dimensions L² and velocity has dimensions L/T. Their product is L³/T, which is the dimension of volumetric flow rate."
+      ]
+    ],
+    "related": [
+      "Flow rate",
+      "Area",
+      "Length",
+      "Pressure"
+    ]
+  },
+  {
+    "slug": "mass-density-formula-and-example",
+    "title": "Mass Density: Formula, Units and Worked Example",
+    "description": "Learn how density is calculated from mass and volume and how to check its SI units.",
+    "category": "Physics and materials",
+    "read_time": "5 min",
+    "intro": "Mass density describes mass per unit volume. It is used in material selection, fluid calculations, buoyancy, process engineering and many other technical applications.",
+    "sections": [
+      [
+        "The equation",
+        "Density is ρ = m/V, where ρ is density in kg/m³, m is mass in kg and V is volume in m³."
+      ],
+      [
+        "Worked example",
+        "A material sample has a mass of 15 kg and a volume of 0.006 m³. Density = 15/0.006 = 2500 kg/m³."
+      ],
+      [
+        "Dimensional check",
+        "Mass has dimension M and volume has dimension L³. Density therefore has dimension M/L³."
+      ],
+      [
+        "Temperature and pressure",
+        "For gases and some liquids, density can vary significantly with temperature and pressure. State the conditions when quoting a density value."
+      ],
+      [
+        "Common mistakes",
+        "Ensure volume is in cubic units. A litre is 0.001 m³, and a cubic centimetre is 10⁻⁶ m³."
+      ]
+    ],
+    "related": [
+      "Density",
+      "Mass",
+      "Length"
+    ]
+  },
+  {
+    "slug": "kinetic-energy-formula-worked-example",
+    "title": "Kinetic Energy: Formula and Worked Example",
+    "description": "Calculate translational kinetic energy from mass and speed, with SI units and dimensional analysis.",
+    "category": "Physics",
+    "read_time": "5 min",
+    "intro": "Kinetic energy is the energy associated with motion. For an object undergoing translational motion at a speed much smaller than the speed of light, the classical expression is used.",
+    "sections": [
+      [
+        "The equation",
+        "Eₖ = ½ m v², where m is mass in kilograms and v is speed in metres per second. Energy is measured in joules (J)."
+      ],
+      [
+        "Worked example",
+        "A 10 kg object moves at 3 m/s. Eₖ = 0.5 × 10 × 3² = 45 J."
+      ],
+      [
+        "Why speed is squared",
+        "Doubling speed increases kinetic energy by a factor of four, if mass remains unchanged."
+      ],
+      [
+        "Dimensional check",
+        "Mass has dimension M and speed squared has dimension L²/T². The product has dimension M L²/T², which is the dimension of energy."
+      ],
+      [
+        "Scope",
+        "This equation describes translational kinetic energy. Rotational kinetic energy and relativistic motion require different relationships."
+      ]
+    ],
+    "related": [
+      "Mass",
+      "Power",
+      "Force"
+    ]
+  }
+]
