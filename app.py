@@ -11,10 +11,11 @@ import streamlit as st
 from exam_module import render_exam_page
 
 st.set_page_config(
-    page_title="Engineering & Science Toolkit | Formulas, Calculators & Guides",
+    page_title="Engineering & Science Toolkit | Engineering Reference & Calculators",
     page_icon="📐",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
+    menu_items={"About": "Engineering & Science Toolkit — an independent educational reference platform."},
 )
 
 # ----------------------------- Configuration -----------------------------
@@ -84,78 +85,76 @@ def load_articles():
 articles = load_articles()
 articles_by_slug = {article["slug"]: article for article in articles}
 
-# ----------------------------- Styling -----------------------------
+# ----------------------------- Editorial design system -----------------------------
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&display=swap');
-:root {
-  --ink:#0b0b0b; --muted:#6b6b6b; --red:#d12a1e; --paper:#ffffff;
-  --soft:#f2f2f2; --line:#dadada;
-}
-html, body, [class*="css"], [data-testid="stAppViewContainer"] {font-family:'Host Grotesk',Arial,sans-serif; color:var(--ink);}
-[data-testid="stAppViewContainer"] {background:var(--paper);}
-[data-testid="stHeader"] {background:rgba(255,255,255,.94);}
-[data-testid="stSidebar"] {display:none;}
-.main .block-container {max-width:1600px; padding:1.5rem clamp(1rem,4vw,3.5rem) 5rem;}
-#MainMenu, footer {visibility:hidden;}
-.brandbar {display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding:0 0 1rem; margin:0 0 1.5rem;}
-.brandmark {font-size:1.05rem; font-weight:700; letter-spacing:-.04em; display:flex; align-items:center; gap:.55rem;}
-.branddot {width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block;}
-.brandmeta {font-size:.72rem;color:var(--muted);text-align:right;}
-.nav-label {font-size:.68rem;letter-spacing:.02em;color:var(--muted);margin:.25rem 0 .35rem;}
-div[data-testid="stRadio"] > label {display:none;}
-div[data-testid="stRadio"] div[role="radiogroup"] {display:flex; flex-wrap:wrap; gap:.15rem .3rem; border-bottom:1px solid var(--line); padding:0 0 .8rem; margin-bottom:2.6rem;}
-div[data-testid="stRadio"] label[data-baseweb="radio"] {padding:.35rem .7rem; margin:0; border-radius:999px; border:1px solid transparent; font-size:.82rem; color:var(--muted);}
-div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {background:var(--ink); color:white; border-color:var(--ink);}
-div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {display:none;}
-h1 {font-size:clamp(2.8rem,7.8vw,7.5rem)!important; line-height:.91!important; letter-spacing:-.065em!important; font-weight:500!important; color:var(--ink)!important; margin:0 0 1.2rem!important;}
-h2 {font-size:clamp(1.8rem,4vw,3.5rem)!important; line-height:.98!important; letter-spacing:-.055em!important; font-weight:500!important; color:var(--ink)!important;}
-h3 {font-size:1.45rem!important; letter-spacing:-.035em!important; font-weight:500!important; color:var(--ink)!important;}
-p, li, label, .stMarkdown {font-size:.96rem; line-height:1.55;}
-.eyebrow {font-size:.72rem; color:var(--red); font-weight:700; margin-bottom:.8rem;}
-.lead {font-size:clamp(1.05rem,1.8vw,1.4rem); line-height:1.4; color:#444; max-width:760px;}
-.hero-template {position:relative; padding:clamp(2rem,7vw,6.5rem) 0 clamp(3rem,8vw,7rem); border-bottom:1px solid var(--line); margin-bottom:3.5rem;}
-.hero-template:before {content:'';position:absolute;top:0;bottom:0;left:37%;width:1px;background:var(--line);pointer-events:none;}
-.hero-template h1 {max-width:1050px; position:relative;}
-.hero-template .lead {margin-left:37.5%; max-width:600px;}
-.hero-foot {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:2.5rem;}
-.rule-heading {border-top:1px solid var(--line); padding-top:1rem; margin:3rem 0 1.2rem;}
-.rule-heading small {color:var(--red);font-size:.7rem;font-weight:700;}
-.rule-row {display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:2rem;padding:1.2rem 0;border-bottom:1px solid var(--line);}
-.rule-row strong {font-size:1.05rem;font-weight:600;}
-.small-muted, .stCaption, [data-testid="stCaptionContainer"] {color:var(--muted)!important;font-size:.82rem!important;}
-.discipline-card {padding:1.1rem 0;border-top:1px solid var(--line);min-height:125px;margin-bottom:.8rem;border-radius:0;}
-div[data-testid="stMetric"] {background:transparent;padding:.5rem 0 1rem;border-radius:0;border-bottom:1px solid var(--line);}
-div[data-testid="stMetricLabel"] {color:var(--muted)!important;font-size:.75rem!important;}
-div[data-testid="stMetricValue"] {font-size:2rem!important;letter-spacing:-.05em;font-weight:500!important;}
-div[data-testid="stVerticalBlockBorderWrapper"] {border-radius:0!important;border-color:var(--line)!important;}
-.stButton > button, div[data-testid="stFormSubmitButton"] button {border-radius:999px;background:var(--ink);color:white;border:1px solid var(--ink);padding:.65rem 1.35rem;font-weight:600;min-height:44px;transition:background .2s,border-color .2s;}
-.stButton > button:hover, div[data-testid="stFormSubmitButton"] button:hover {background:var(--red);border-color:var(--red);color:white;}
-.stTextInput input, .stNumberInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] > div {border-radius:0!important;border:0!important;border-bottom:1px solid var(--ink)!important;background:transparent!important;}
-[data-testid="stAlert"] {border-radius:0!important;}
-hr {border-color:var(--line)!important;}
-a {color:var(--ink)!important;text-decoration-thickness:1px;text-underline-offset:4px;}
-a:hover {color:var(--red)!important;}
-@media(max-width:760px){
- .main .block-container {padding-left:1rem;padding-right:1rem;}
- .brandbar {align-items:flex-start;}
- .brandmeta {max-width:45%;}
- .hero-template:before {left:12px;opacity:.5;}
- .hero-template .lead {margin-left:1.3rem;}
- .hero-foot {align-items:flex-start;flex-direction:column;}
- .rule-row {grid-template-columns:1fr;gap:.35rem;}
- div[data-testid="stRadio"] div[role="radiogroup"] {gap:.25rem;}
-}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;}}
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700;800&display=swap');
+:root { --ed-red:#f56a6a; --ed-ink:#3d4449; --ed-muted:#7f888f; --ed-line:#dfe2e5; --ed-soft:#f5f6f7; }
+html, body, [class*="css"] { font-family:'Source Sans 3','Source Sans Pro',Arial,sans-serif; color:var(--ed-ink); }
+.stApp { background:#fff; }
+.block-container { max-width:1240px; padding:2.1rem 3rem 4rem; }
+[data-testid="stSidebar"] { background:#f5f6f7; border-right:1px solid #e5e7e9; }
+[data-testid="stSidebar"] > div:first-child { padding-top:1.7rem; }
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3 { color:#3d4449; }
+[data-testid="stSidebar"] [data-testid="stRadio"] > label { display:none; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap:.16rem; }
+[data-testid="stSidebar"] [role="radiogroup"] label { border-radius:4px; padding:.42rem .65rem; margin:0; border-left:3px solid transparent; }
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background:#fff; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background:#fff; border-left-color:var(--ed-red); font-weight:700; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:#687078; }
+[data-testid="stSidebar"] hr { border-color:#dfe2e5; }
+.ed-brand { font-size:1.22rem; letter-spacing:-.035em; font-weight:800; color:#3d4449; line-height:1.12; }
+.ed-brand span { color:var(--ed-red); }
+.ed-kicker { color:var(--ed-red); font-size:.76rem; letter-spacing:.14em; font-weight:800; text-transform:uppercase; margin:0 0 .65rem; }
+.ed-topline { display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid var(--ed-red); padding:0 0 .9rem; margin:0 0 2rem; }
+.ed-topline .brand { font-size:1rem; font-weight:800; letter-spacing:-.025em; }
+.ed-topline .tag { color:#7f888f; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+.ed-hero { display:grid; grid-template-columns:1.55fr .8fr; gap:2.3rem; align-items:center; padding:1rem 0 2.7rem; border-bottom:1px solid var(--ed-line); margin-bottom:2.5rem; }
+.ed-hero h1 { font-size:clamp(2.7rem,5.3vw,4.8rem); line-height:.99; letter-spacing:-.055em; margin:0 0 1.2rem; font-weight:800; color:#3d4449; }
+.ed-hero h1 em { color:var(--ed-red); font-style:normal; }
+.ed-hero p { font-size:1.13rem; line-height:1.65; max-width:650px; color:#687078; }
+.ed-hero-art { border:1px solid var(--ed-line); padding:1.35rem; background:linear-gradient(135deg,#fafafa,#f2f3f4); min-height:255px; display:flex; flex-direction:column; justify-content:space-between; }
+.ed-art-mark { font-size:4rem; font-weight:800; letter-spacing:-.09em; color:var(--ed-red); line-height:1; }
+.ed-art-rule { height:5px; background:var(--ed-red); width:42%; margin:.9rem 0; }
+.ed-art-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; }
+.ed-art-grid div { border:1px solid #dfe2e5; background:white; padding:.65rem .5rem; font-size:.73rem; font-weight:700; text-align:center; }
+.ed-section-title { border-bottom:3px solid var(--ed-red); padding-bottom:.6rem; margin:2.3rem 0 1.25rem; font-size:1.55rem; font-weight:800; letter-spacing:-.025em; }
+.ed-card { border:1px solid var(--ed-line); padding:1.15rem 1.2rem; min-height:142px; background:#fff; margin-bottom:.75rem; }
+.ed-card:hover { border-color:var(--ed-red); }
+.ed-card .eyebrow { color:var(--ed-red); text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; font-weight:800; }
+.ed-card h3 { font-size:1.12rem; margin:.45rem 0 .35rem; font-weight:800; color:#3d4449; }
+.ed-card p { font-size:.91rem; line-height:1.5; color:#7f888f; margin:0; }
+.ed-stat { border-left:3px solid var(--ed-red); padding:.35rem .9rem; margin:.35rem 0; }
+.ed-stat strong { display:block; font-size:1.75rem; line-height:1.1; color:#3d4449; }
+.ed-stat span { font-size:.77rem; text-transform:uppercase; letter-spacing:.08em; color:#7f888f; }
+.ed-callout { background:#f5f6f7; border-left:4px solid var(--ed-red); padding:1rem 1.2rem; margin:1rem 0; }
+.ed-footer { border-top:1px solid var(--ed-line); margin-top:3rem; padding-top:1.2rem; color:#9a9fa4; font-size:.78rem; }
+.ed-footer a { color:#7f888f; }
+.ed-rule { border:0; border-top:1px solid var(--ed-line); margin:1.5rem 0; }
+.stButton > button { border-radius:3px; border:2px solid var(--ed-red); background:var(--ed-red); color:#fff; font-weight:800; letter-spacing:.045em; text-transform:uppercase; font-size:.76rem; min-height:2.65rem; padding:.55rem 1.1rem; }
+.stButton > button:hover { border-color:#e45252; background:#e45252; color:#fff; }
+.stButton > button[kind="secondary"] { background:white; color:#3d4449; border-color:#dfe2e5; }
+.stTextInput input,.stNumberInput input,.stTextArea textarea,.stSelectbox [data-baseweb="select"] > div { border-radius:3px!important; border-color:#dfe2e5!important; }
+.stTextInput input:focus,.stNumberInput input:focus,.stTextArea textarea:focus { border-color:var(--ed-red)!important; box-shadow:0 0 0 1px var(--ed-red)!important; }
+[data-testid="stMetric"] { background:#f5f6f7; border-left:3px solid var(--ed-red); border-radius:0; padding:1rem; }
+[data-testid="stMetricLabel"] { color:#7f888f; text-transform:uppercase; letter-spacing:.08em; font-size:.72rem; }
+[data-testid="stMetricValue"] { color:#3d4449; font-weight:800; }
+[data-testid="stExpander"] { border:1px solid var(--ed-line); border-radius:3px; }
+[data-testid="stAlert"] { border-radius:3px; }
+hr { border-color:var(--ed-line); }
+h1,h2,h3,h4 { letter-spacing:-.035em; color:#3d4449; }
+h1 { font-weight:800!important; }
+h2 { font-weight:800!important; }
+a { color:#e65e5e; }
+.small-muted { color:#7f888f; font-size:.87rem; }
+.discipline-card { padding:1rem 1.1rem; border:1px solid var(--ed-line); border-radius:3px; min-height:112px; margin-bottom:.7rem; background:white; }
+.quantity-symbol { font-size:1.1rem; font-weight:650; }
+@media(max-width:900px) { .block-container{padding:1.4rem 1.4rem 3rem;} .ed-hero{grid-template-columns:1fr;} .ed-hero-art{min-height:190px;} }
+@media(max-width:640px) { .block-container{padding-left:1rem;padding-right:1rem;} .ed-hero h1{font-size:2.6rem;} .ed-topline .tag{display:none;} }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
-<div class="brandbar">
-  <div class="brandmark"><span class="branddot"></span> Engineering &amp; Science Toolkit</div>
-  <div class="brandmeta">A practical reference for engineering, science<br>and technical learning</div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown("""<div class="ed-topline"><div class="brand">ENGINEERING <span style="color:#f56a6a">&</span> SCIENCE TOOLKIT</div><div class="tag">Reference · Calculation · Learning</div></div>""", unsafe_allow_html=True)
 
 def formula_to_latex(formula):
     replacements = [
@@ -194,6 +193,42 @@ def render_quantity(item):
         "standards and authoritative references before using them in engineering design."
     )
 
+# Optional page query routing for direct links and browser refreshes.
+requested_page = st.query_params.get("page")
+valid_pages = ["Home", "Formula Library", "Disciplines", "Educational Articles", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "Exam Mock Tests", "About & Disclaimer"]
+if requested_page in valid_pages:
+    st.session_state["_requested_page"] = requested_page
+    del st.query_params["page"]
+elif st.query_params.get("article"):
+    st.session_state["_requested_page"] = "Educational Articles"
+elif st.query_params.get("quantity"):
+    st.session_state["_requested_page"] = "Formula Library"
+
+# ----------------------------- Editorial navigation -----------------------------
+PAGE_NAMES = [
+    "Home", "Formula Library", "Disciplines", "Educational Articles",
+    "Unit Converter", "Formula Calculator", "Engineering Calculators",
+    "Dimensional Checker", "Exam Mock Tests", "About & Disclaimer",
+]
+with st.sidebar:
+    st.markdown('<div class="ed-brand">ENGINEERING<br><span>& SCIENCE</span><br>TOOLKIT</div>', unsafe_allow_html=True)
+    st.caption("A practical reference for engineering, science and learning.")
+    st.divider()
+    st.markdown("**NAVIGATION**")
+    page = st.radio("Navigate", PAGE_NAMES, index=PAGE_NAMES.index(st.session_state.get("_requested_page", "Home")) if st.session_state.get("_requested_page", "Home") in PAGE_NAMES else 0, label_visibility="collapsed")
+    st.session_state["_requested_page"] = page
+    st.divider()
+    st.markdown("**TOOLKIT AT A GLANCE**")
+    st.caption(f"{len(disciplines)} disciplines")
+    st.caption(f"{len(df):,} quantity references")
+    st.caption(f"{len(articles)} educational guides")
+    st.caption("5 exam practice banks")
+    st.divider()
+    st.markdown("**QUICK ACCESS**")
+    st.markdown("[Formula Library](?page=Formula%20Library)  \n[Unit Converter](?page=Unit%20Converter)  \n[Exam Mock Tests](?page=Exam%20Mock%20Tests)")
+    st.caption("Independent educational resource")
+
+
 # ----------------------------- Article detail route -----------------------------
 article_slug = st.query_params.get("article")
 if article_slug:
@@ -204,7 +239,7 @@ if article_slug:
             st.query_params.clear()
             st.rerun()
     else:
-        st.markdown("<div class='eyebrow'>ENGINEERING &amp; SCIENCE TOOLKIT</div>", unsafe_allow_html=True)
+        st.markdown("### 📐 Engineering & Science Toolkit")
         if st.button("← Back to Educational Articles"):
             st.query_params.clear()
             st.rerun()
@@ -243,89 +278,82 @@ if quantity_slug:
             st.query_params.clear()
             st.rerun()
     else:
-        st.markdown("<div class='eyebrow'>ENGINEERING &amp; SCIENCE TOOLKIT</div>", unsafe_allow_html=True)
+        st.markdown("### 📐 Engineering & Science Toolkit")
         if st.button("← Back to Formula Library"):
             st.query_params.clear()
             st.rerun()
         render_quantity(match.iloc[0].to_dict())
     st.stop()
 
-# ----------------------------- Navigation -----------------------------
-page_options = ["Home", "Formula Library", "Disciplines", "Educational Articles", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "Exam Mock Tests", "About & Disclaimer"]
-st.markdown("<div class='nav-label'>EXPLORE THE TOOLKIT</div>", unsafe_allow_html=True)
-page = st.radio("Navigation", page_options, horizontal=True, label_visibility="collapsed", key="main_navigation")
-
 # ----------------------------- Home -----------------------------
 if page == "Home":
-    st.markdown(
-        f"""<section class="hero-template">
-        <div class="eyebrow">REFERENCE · CALCULATE · UNDERSTAND</div>
-        <h1>Engineering<br>&amp; science,<br>made usable.</h1>
-        <p class="lead">A working toolkit for technical study and engineering practice. Search quantities, check units, explore equations and work through original exam practice.</p>
-        <div class="hero-foot"><span class="small-muted">20 disciplines · {len(df):,} quantity references · 5 exam practice banks</span><span class="small-muted">Built for curious minds and careful calculations.</span></div>
-        </section>""",
-        unsafe_allow_html=True,
-    )
-    st.markdown("<div class='eyebrow'>START WITH A QUESTION</div>", unsafe_allow_html=True)
-    st.header("Find a quantity or relationship.")
-    home_search = st.text_input(
-        "Search the formula library",
-        placeholder="Search voltage, pressure, Reynolds number, W, Pa…",
-        label_visibility="collapsed",
-    )
+    st.markdown(f"""
+    <section class="ed-hero">
+      <div>
+        <div class="ed-kicker">A reference platform for curious minds</div>
+        <h1>Understand the <em>science.</em><br>Apply the engineering.</h1>
+        <p>Explore engineering quantities, formula relationships, unit conversions, practical calculators and exam preparation resources — organised in one accessible toolkit.</p>
+      </div>
+      <div class="ed-hero-art">
+        <div><div class="ed-kicker">Explore · Calculate · Learn</div><div class="ed-art-mark">E<span style="color:#3d4449">/</span>S</div><div class="ed-art-rule"></div><div style="font-size:.88rem;color:#687078;line-height:1.5">From fundamental physical quantities to applied engineering calculations.</div></div>
+        <div class="ed-art-grid"><div>FORMULAS</div><div>TOOLS</div><div>EXAMS</div></div>
+      </div>
+    </section>
+    """, unsafe_allow_html=True)
+
+    stat_cols = st.columns(4)
+    stats = [(len(disciplines), "Disciplines"), (len(df), "Quantity records"), (len(articles), "Learning guides"), (5, "Exam programmes")]
+    for col, (value, label) in zip(stat_cols, stats):
+        with col:
+            st.markdown(f'<div class="ed-stat"><strong>{value:,}</strong><span>{label}</span></div>', unsafe_allow_html=True)
+
+    st.markdown('<div class="ed-section-title">Find what you need</div>', unsafe_allow_html=True)
+    home_search = st.text_input("Search formulas, quantities and units", placeholder="Try voltage, pressure, Reynolds number, W, Pa…", label_visibility="collapsed", key="home_search")
     if home_search.strip():
         term = home_search.strip().lower()
         searchable = df[["name", "symbol", "si_unit", "dimension", "formula", "notes", "field"]].astype(str)
         mask = searchable.apply(lambda col: col.str.contains(re.escape(term), case=False, na=False)).any(axis=1)
-        results = df[mask].head(12)
+        results = df[mask].head(10)
         if results.empty:
             st.info("No matching quantities found. Try another search term.")
         else:
             for _, item in results.iterrows():
-                st.markdown(f"<div class='rule-row'><strong><a href='?quantity={quote(item['slug'])}'>{item['name']}</a></strong><span class='small-muted'>{item['field']} · {item['symbol']} · {item['si_unit']}</span></div>", unsafe_allow_html=True)
+                st.markdown(f"**[{item['name']}](?quantity={quote(item['slug'])})** · {item['field']} · {item['symbol']} · {item['si_unit']}")
 
-    st.markdown("<div class='rule-heading'><small>THE TOOLKIT</small></div>", unsafe_allow_html=True)
-    st.header("A reference library. Practical tools. Clear explanations.")
-    metrics = st.columns(3)
-    metrics[0].metric("Disciplines", f"{len(disciplines)}")
-    metrics[1].metric("Quantity references", f"{len(df):,}")
-    metrics[2].metric("Exam practice tracks", "5")
+    st.markdown('<div class="ed-section-title">Explore the toolkit</div>', unsafe_allow_html=True)
+    feature_data = [
+        ("REFERENCE LIBRARY", "Formula Library", "Search physical quantities, symbols, SI units, dimensions and formula relationships."),
+        ("DISCIPLINES", "20 Engineering & Science Fields", "Browse a structured catalogue across engineering, applied science and physics."),
+        ("CALCULATION", "Engineering Calculators", "Solve common electrical, mechanical, structural and fluid calculations."),
+        ("UNIT SYSTEMS", "Unit Converter", "Convert compatible units and check dimensional consistency."),
+        ("LEARNING", "Educational Articles", "Read concise explanations, worked examples and related formula references."),
+        ("EXAM PREPARATION", "Exam Mock Tests", "Practise original GRE, LSAT, SAT, ACT and GMAT questions with explanations."),
+    ]
+    for row in range(0, len(feature_data), 3):
+        cols = st.columns(3)
+        for col, item in zip(cols, feature_data[row:row+3]):
+            with col:
+                st.markdown(f'<div class="ed-card"><div class="eyebrow">{item[0]}</div><h3>{item[1]}</h3><p>{item[2]}</p></div>', unsafe_allow_html=True)
 
-    st.markdown("<div class='rule-heading'><small>01 / BROWSE</small></div>", unsafe_allow_html=True)
-    st.header("Twenty fields of study.")
-    cols = st.columns(2)
+    st.markdown('<div class="ed-section-title">Browse disciplines</div>', unsafe_allow_html=True)
+    discipline_cols = st.columns(2)
     for i, field in enumerate(disciplines):
         count = int((df["field"] == field).sum())
-        with cols[i % 2]:
-            st.markdown(
-                f"""<div class="discipline-card"><div class="eyebrow">{i+1:02d} / DISCIPLINE</div>
-                <strong>{field}</strong><br><span class="small-muted">{count} quantity references</span><br>
-                <span class="small-muted">{DISCIPLINE_DESCRIPTIONS.get(field, '')}</span></div>""",
-                unsafe_allow_html=True,
-            )
+        with discipline_cols[i % 2]:
+            st.markdown(f'<div class="discipline-card"><strong>{field}</strong><br><span class="small-muted">{count} quantity references</span><br><span class="small-muted">{DISCIPLINE_DESCRIPTIONS.get(field, "Browse quantities in this discipline.")}</span></div>', unsafe_allow_html=True)
 
-    st.markdown("<div class='rule-heading'><small>02 / LEARN</small></div>", unsafe_allow_html=True)
-    st.header("Guides with worked examples.")
-    for article in articles[:4]:
-        st.markdown(f"<div class='rule-row'><strong><a href='?article={quote(article['slug'])}'>{article['title']}</a></strong><span>{article['description']}<br><span class='small-muted'>{article['category']} · {article['read_time']} read</span></span></div>", unsafe_allow_html=True)
-    st.caption("Use Educational Articles in the navigation above to browse all guides.")
-
-    st.markdown("<div class='rule-heading'><small>03 / WORK</small></div>", unsafe_allow_html=True)
-    st.header("Tools for the next calculation.")
-    tool_rows = [
-        ("Unit converter", "Convert compatible units and check dimensional consistency."),
-        ("Formula calculator", "Evaluate expressions with unit-aware variables."),
-        ("Engineering calculators", "Solve selected electrical, mechanical and fluid calculations."),
-        ("Dimensional checker", "Test whether an equation is dimensionally consistent."),
-        ("Exam mock tests", "Practice original questions for GRE, LSAT, SAT, ACT and GMAT."),
-    ]
-    for i, (name, desc) in enumerate(tool_rows, 1):
-        st.markdown(f"<div class='rule-row'><strong>{i:02d} &nbsp; {name}</strong><span>{desc}</span></div>", unsafe_allow_html=True)
-    st.caption("Engineering and scientific references are educational aids. Verify equations, assumptions, units and applicable standards before relying on results in professional work.")
+    st.markdown('<div class="ed-section-title">From the learning library</div>', unsafe_allow_html=True)
+    article_cols = st.columns(2)
+    for i, article in enumerate(articles[:4]):
+        with article_cols[i % 2]:
+            st.markdown(f'<div class="ed-card"><div class="eyebrow">{article["category"]} · {article["read_time"]}</div><h3>{article["title"]}</h3><p>{article["description"]}</p></div>', unsafe_allow_html=True)
+            st.markdown(f'[Read article →](?article={quote(article["slug"])})')
+    st.markdown('<div class="ed-callout"><strong>Engineering note.</strong> This toolkit is an educational reference. Check assumptions, units, standards and authoritative sources before applying calculations to professional or safety-critical work.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ed-section-title">Feedback &amp; corrections</div><p class="small-muted">Help improve the reference library. If you find an incorrect formula, unit, explanation or broken link, report the page and include an authoritative reference through the GitHub repository issue tracker hosting this website.</p>', unsafe_allow_html=True)
 
 # ----------------------------- Formula Library -----------------------------
 elif page == "Formula Library":
-    st.title("Formula library")
+    st.title("Formula Library")
     st.caption("Search the quantity catalogue by name, symbol, unit, dimension, formula, notes or discipline.")
     left, right = st.columns([1, 2])
     with left:
@@ -376,7 +404,7 @@ elif page == "Disciplines":
 
 # ----------------------------- Educational Articles -----------------------------
 elif page == "Educational Articles":
-    st.title("Educational articles")
+    st.title("Engineering & Science Articles")
     st.write("Practical explanations, worked examples and links to related quantity references.")
     st.caption(f"{len(articles)} educational guides currently available")
     category_filter = st.selectbox(
@@ -671,6 +699,8 @@ elif page == "About & Disclaimer":
         "- Unit conversion using the Pint Python library.\n"
         "- Original GRE, LSAT, SAT, ACT and GMAT practice question sets."
     )
+    st.subheader("Feedback and corrections")
+    st.write("For corrections, content suggestions or reports of broken links, open an issue in the GitHub repository hosting this website. Please include the page name, the issue found and an authoritative source where possible.")
     st.subheader("Engineering disclaimer")
     st.warning(
         "This application is an educational and preliminary reference tool. The listed "
@@ -683,3 +713,14 @@ elif page == "About & Disclaimer":
         "design codes and qualified professional judgement."
     )
     st.caption("Unit conversions are handled by Pint. Conversion results should still be checked for context and suitability.")
+
+
+# ----------------------------- Editorial footer -----------------------------
+st.markdown("""
+<div class="ed-footer">
+  <strong>ENGINEERING &amp; SCIENCE TOOLKIT</strong><br>
+  Independent educational reference platform. Verify all technical information before professional use.<br><br>
+  Design adapted from <a href="https://html5up.net/editorial" target="_blank" rel="noopener">Editorial by HTML5 UP</a> · Licensed under <a href="https://html5up.net/license" target="_blank" rel="noopener">CCA 3.0</a>.<br>
+  © Engineering &amp; Science Toolkit. All rights reserved for original content.
+</div>
+""", unsafe_allow_html=True)

@@ -286,7 +286,8 @@ def render_exam_page():
     exam_questions = [q for q in bank if q["exam"] == exam]
     st.write(f"**Starter question bank:** {len(exam_questions)} original questions")
     section = st.selectbox("Section", ["All sections"] + info["sections"])
-    topic_options = ["All topics"] + sorted({q["topic"] for q in exam_questions})
+    section_questions = [q for q in exam_questions if section == "All sections" or q["section"] == section]
+    topic_options = ["All topics"] + sorted({q["topic"] for q in section_questions})
     topic = st.selectbox("Topic", topic_options)
     difficulty = st.selectbox("Difficulty", ["All levels", "Easy", "Medium", "Hard"])
     mode = st.radio("Test mode", ["Practice", "Timed sample mock test"], horizontal=True)
