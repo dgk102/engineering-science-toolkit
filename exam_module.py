@@ -5,63 +5,43 @@ import uuid
 from pathlib import Path
 
 import streamlit as st
+from user_accounts import save_exam_attempt
 
-BANK_FILE = Path(__file__).parent / "content" / "exams" / "question_bank.json"
+EXAM_DIR = Path(__file__).parent / "content" / "exams"
+UNIVERSITY_BANKS = {"NUST": "university_entrance/nust.json", "NED University": "university_entrance/ned.json", "UET Lahore": "university_entrance/uet_lahore.json", "GIKI": "university_entrance/giki.json", "PIEAS": "university_entrance/pieas.json", "FAST-NUCES": "university_entrance/fast.json", "COMSATS": "university_entrance/comsats.json", "Other University": "university_entrance/other_university.json"}
 
 EXAM_INFO = {
-    "GRE": {
-        "name": "GRE General Test",
-        "description": "Graduate admissions practice across Quantitative and Verbal Reasoning.",
-        "sections": ["Quantitative Reasoning", "Verbal Reasoning"],
-        "format": "Current GRE structure includes Analytical Writing plus Verbal and Quantitative Reasoning measures. This starter bank contains selected multiple-choice practice only; it does not reproduce the full adaptive test or the writing task.",
-        "official": "ETS",
-        "url": "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html",
-    },
-    "LSAT": {
-        "name": "LSAT",
-        "description": "Law school admissions practice in Logical Reasoning and Reading Comprehension.",
-        "sections": ["Logical Reasoning", "Reading Comprehension"],
-        "format": "The current multiple-choice LSAT includes Logical Reasoning and Reading Comprehension sections, with an additional unscored variable section. This starter bank is a short practice set, not a full LSAT administration.",
-        "official": "LSAC",
-        "url": "https://www.lsac.org/lsat/register-lsat/accommodations/specifications-lsat-and-lsat-argumentative-writing",
-    },
-    "SAT": {
-        "name": "SAT",
-        "description": "Digital SAT practice across Reading and Writing and Mathematics.",
-        "sections": ["Reading and Writing", "Mathematics"],
-        "format": "The digital SAT has Reading and Writing and Math sections, each divided into two adaptive modules. This starter bank is not adaptive and does not reproduce the full test or student-produced response mix.",
-        "official": "College Board",
-        "url": "https://satsuite.collegeboard.org/sat/whats-on-the-test/structure",
-    },
-    "ACT": {
-        "name": "ACT",
-        "description": "Practice English, Mathematics, Reading and optional Science.",
-        "sections": ["English", "Mathematics", "Reading", "Science (Optional)"],
-        "format": "The current ACT has required English, Math and Reading sections; Science and Writing are optional. This starter bank includes multiple-choice practice and does not include the optional essay.",
-        "official": "ACT",
-        "url": "https://www.act.org/content/act/en/products-and-services/the-act/test-preparation/act-exam-sections-and-structure.html",
-    },
-    "GMAT": {
-        "name": "GMAT Exam",
-        "description": "Business-school admissions practice in Quantitative, Verbal and Data Insights.",
-        "sections": ["Quantitative Reasoning", "Verbal Reasoning", "Data Insights"],
-        "format": "The current GMAT has Quantitative Reasoning, Verbal Reasoning and Data Insights sections. This starter bank uses selected multiple-choice formats and is not a full-length adaptive exam.",
-        "official": "GMAC",
-        "url": "https://www.mba.com/exams/gmat-exam/about/exam-structure",
-    },
+    "GMAT": {"name":"GMAT", "description":"Graduate management admission practice.", "sections":["Quantitative Reasoning","Verbal Reasoning","Data Insights"], "file":"gmat.json", "format":"Original practice questions will be added to this dedicated question bank."},
+    "GRE": {"name":"GRE", "description":"Graduate admissions practice.", "sections":["Quantitative Reasoning","Verbal Reasoning","Analytical Writing"], "file":"gre.json", "format":"Original practice questions will be added to this dedicated question bank."},
+    "IELTS": {"name":"IELTS", "description":"English proficiency practice for Listening, Reading, Writing and Speaking.", "sections":["Listening","Reading","Writing","Speaking"], "file":"ielts.json", "format":"Question bank is ready for your IELTS content."},
+    "PTE": {"name":"PTE Academic", "description":"English proficiency practice across integrated language skills.", "sections":["Speaking & Writing","Reading","Listening"], "file":"pte.json", "format":"Question bank is ready for your PTE content."},
+    "Duolingo": {"name":"Duolingo English Test", "description":"English proficiency practice for the Duolingo English Test.", "sections":["Literacy","Comprehension","Conversation","Production"], "file":"duolingo.json", "format":"Question bank is ready for your Duolingo content."},
+    "CSS": {"name":"CSS Competitive Examination", "description":"Pakistan CSS competitive examination preparation.", "sections":["English Essay","Precis & Composition","General Science & Ability","Current Affairs","Pakistan Affairs","Islamic Studies","Optional Subjects"], "file":"css.json", "format":"Question bank is ready for your CSS content."},
+    "NTS": {"name":"NTS", "description":"National Testing Service preparation and practice.", "sections":["English","Quantitative","Analytical Reasoning","Subject Knowledge"], "file":"nts.json", "format":"Question bank is ready for your NTS content."},
+    "University Entrance Exams": {"name":"University Entrance Exams", "description":"Engineering and science university admission practice in Pakistan.", "sections":["Mathematics","Physics","Chemistry","English","Analytical Reasoning"], "file":"", "format":"Select a university to access its separate question bank."},
 }
 
 
+
 @st.cache_data
-def load_question_bank():
-    with BANK_FILE.open("r", encoding="utf-8") as handle:
+def load_question_bank(exam=None, university=None):
+    if exam == "University Entrance Exams":
+        rel = UNIVERSITY_BANKS.get(university or "NUST")
+    else:
+        rel = EXAM_INFO.get(exam or "", {}).get("file")
+    if not rel: return []
+    path = EXAM_DIR / rel
+    if not path.exists(): return []
+    with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
+
 
 
 def _start_session(exam, questions, mode, duration_minutes):
     session_id = uuid.uuid4().hex[:10]
     st.session_state["exam_active_session"] = {
         "session_id": session_id,
+        "question_bank": questions,
         "exam": exam,
         "mode": mode,
         "question_ids": [q["id"] for q in questions],
@@ -148,8 +128,18 @@ def _render_timer():
     clock()
 
 
-def render_exam_page():
-    bank = load_question_bank()
+def render_exam_page(user=None):
+    bank = []
+    existing_session = st.session_state.get("exam_active_session")
+    if existing_session:
+        bank = existing_session.get("question_bank", [])
+    if not user:
+        st.title("Exam Mock Tests")
+        st.write("Create a free account or sign in to take tests and save your personal results.")
+        st.info("Use the **Your Account** panel in the left sidebar to create an account or sign in. Your submitted attempts will be saved privately to your account.")
+        st.markdown("### Your account will provide")
+        st.markdown("- Saved test history across visits\n- Personal average and best scores\n- Exam-by-exam progress tracking\n- Private records of submitted attempts")
+        return
     st.title("Exam Mock Tests")
     st.write("Prepare with original practice questions, timed sample tests, explanations and performance review.")
     st.info(
@@ -239,6 +229,16 @@ def render_exam_page():
         correct, by_section, incorrect = _score(session, questions)
         total = len(questions)
         percent = (correct / total * 100) if total else 0
+        if not session.get("saved_attempt_id"):
+            try:
+                session["saved_attempt_id"] = save_exam_attempt(
+                    user, session, questions, correct, by_section, percent
+                )
+                st.success("Your result has been saved to My Account & Progress.")
+            except Exception as exc:
+                st.error(f"Your result is visible here but could not be saved to your account: {exc}")
+        else:
+            st.success("This attempt is saved to My Account & Progress.")
         st.subheader(f"{session['exam']} · Results")
         if session.get("auto_submitted"):
             st.warning("This attempt was automatically submitted when the timer expired.")
@@ -277,20 +277,31 @@ def render_exam_page():
 
     # Landing page and test configuration
     st.subheader("Choose an exam")
-    exam = st.selectbox("Exam", list(EXAM_INFO.keys()), format_func=lambda k: EXAM_INFO[k]["name"])
+    exam = st.selectbox("Choose a test", list(EXAM_INFO.keys()), format_func=lambda k: EXAM_INFO[k]["name"])
+    university = None
+    if exam == "University Entrance Exams":
+        university = st.selectbox("Select university", list(UNIVERSITY_BANKS.keys()))
     info = EXAM_INFO[exam]
+    bank = load_question_bank(exam, university)
     st.write(info["description"])
     st.caption(info["format"])
-    st.markdown(f"**Official format reference:** [{info['official']} exam structure]({info['url']})")
+    st.caption("QUANTEST is an independent preparation resource and is not affiliated with exam owners or universities.")
 
-    exam_questions = [q for q in bank if q["exam"] == exam]
-    st.write(f"**Starter question bank:** {len(exam_questions)} original questions")
+    exam_questions = [dict(q, exam=exam) for q in bank]
+    st.write(f"**Available questions:** {len(exam_questions)}")
+    if not exam_questions:
+        st.info("The question bank for this test is currently empty. The dedicated JSON file has been created, so questions can be added later without mixing them with another examination.")
+        st.caption("For MCQ content, use the question schema documented in content/exams/QUESTION_BANK_GUIDE.md. IELTS/PTE/Duolingo writing and speaking tasks may need response-type support before automatic scoring.")
+        return
     section = st.selectbox("Section", ["All sections"] + info["sections"])
     section_questions = [q for q in exam_questions if section == "All sections" or q["section"] == section]
     topic_options = ["All topics"] + sorted({q["topic"] for q in section_questions})
     topic = st.selectbox("Topic", topic_options)
     difficulty = st.selectbox("Difficulty", ["All levels", "Easy", "Medium", "Hard"])
     mode = st.radio("Test mode", ["Practice", "Timed sample mock test"], horizontal=True)
+    if len(exam_questions) < 5:
+        st.warning("At least five questions are needed to start a practice session. Add more questions to this exam's dedicated JSON file.")
+        return
     if mode == "Practice":
         count = st.slider("Number of questions", min_value=5, max_value=len(exam_questions), value=len(exam_questions), step=1)
         st.caption("Practice mode is untimed. Answers and explanations appear after submission.")
@@ -325,4 +336,4 @@ def render_exam_page():
     for sec, number in coverage.items():
         st.write(f"- **{sec}:** {number} questions")
 
-    st.caption("Question sets are original educational content. Exam names and marks belong to their respective owners; this website is not affiliated with ETS, LSAC, College Board, ACT or GMAC.")
+    st.caption("Question sets are original educational content. Exam names and marks belong to their respective owners. QUANTEST is independent and is not affiliated with any exam owner or university.")

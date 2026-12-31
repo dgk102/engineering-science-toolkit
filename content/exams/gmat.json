@@ -1,0 +1,324 @@
+[
+  {
+    "id": "gmat-01",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Problem Solving",
+    "difficulty": "Easy",
+    "prompt": "A firm sells 40 units at $25 each. What is its total revenue?",
+    "choices": [
+      "$500",
+      "$800",
+      "$1,000",
+      "$1,250"
+    ],
+    "answer": 2,
+    "explanation": "Revenue = price × quantity = 25 × 40 = $1,000."
+  },
+  {
+    "id": "gmat-02",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Algebra",
+    "difficulty": "Medium",
+    "prompt": "If 3a + 2 = 20, what is a?",
+    "choices": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "Subtract 2 and divide by 3: a = 6."
+  },
+  {
+    "id": "gmat-03",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Rates",
+    "difficulty": "Medium",
+    "prompt": "Machine A completes a job in 6 hours and Machine B in 3 hours. Working together at constant rates, how long do they take?",
+    "choices": [
+      "1 hour",
+      "2 hours",
+      "3 hours",
+      "4 hours"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 1/6 + 1/3 = 1/2 job per hour, so time = 2 hours."
+  },
+  {
+    "id": "gmat-04",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Number Properties",
+    "difficulty": "Hard",
+    "prompt": "If integer n leaves remainder 2 when divided by 5, what remainder does 3n leave when divided by 5?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "Write n = 5k + 2. Then 3n = 15k + 6, which leaves remainder 1."
+  },
+  {
+    "id": "gmat-05",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Statistics",
+    "difficulty": "Medium",
+    "prompt": "The average of 6, 8, 10 and x is 9. What is x?",
+    "choices": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "answer": 2,
+    "explanation": "The total must be 4 × 9 = 36; x = 36 - 24 = 12."
+  },
+  {
+    "id": "gmat-06",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Percentages",
+    "difficulty": "Hard",
+    "prompt": "A product's price rises from $80 to $100. By what percentage did it increase?",
+    "choices": [
+      "20%",
+      "22.5%",
+      "25%",
+      "30%"
+    ],
+    "answer": 2,
+    "explanation": "Increase = 20; percentage increase = 20/80 × 100 = 25%."
+  },
+  {
+    "id": "gmat-07",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Geometry",
+    "difficulty": "Easy",
+    "prompt": "A square has area 49 cm². What is its perimeter?",
+    "choices": [
+      "14 cm",
+      "21 cm",
+      "28 cm",
+      "49 cm"
+    ],
+    "answer": 2,
+    "explanation": "Side = √49 = 7 cm; perimeter = 4 × 7 = 28 cm."
+  },
+  {
+    "id": "gmat-08",
+    "exam": "GMAT",
+    "section": "Quantitative Reasoning",
+    "topic": "Probability",
+    "difficulty": "Hard",
+    "prompt": "A box has 4 defective and 6 non-defective items. If one item is selected at random, what is the probability it is non-defective?",
+    "choices": [
+      "2/5",
+      "3/5",
+      "2/3",
+      "4/5"
+    ],
+    "answer": 1,
+    "explanation": "There are 6 non-defective items out of 10, so probability = 6/10 = 3/5."
+  },
+  {
+    "id": "gmat-09",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Critical Reasoning",
+    "difficulty": "Medium",
+    "prompt": "A retailer plans to open a store in a district because online orders from that district have doubled. Which fact most strengthens the plan?",
+    "choices": [
+      "The retailer's online customers in the district frequently select in-store pickup when offered.",
+      "The district has several parks.",
+      "The retailer changed its logo last year.",
+      "The district's postal code is new."
+    ],
+    "answer": 0,
+    "explanation": "Existing customers choosing pickup indicate potential demand for a physical location."
+  },
+  {
+    "id": "gmat-10",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Critical Reasoning",
+    "difficulty": "Hard",
+    "prompt": "A manager says a new meeting policy improved decisions because fewer projects were delayed afterward. Which fact most weakens the conclusion?",
+    "choices": [
+      "The company also reduced the number of projects undertaken during the same period.",
+      "The meetings were shorter.",
+      "Employees received agendas in advance.",
+      "The policy applied to all departments."
+    ],
+    "answer": 0,
+    "explanation": "Fewer projects create fewer opportunities for delay, offering an alternative explanation."
+  },
+  {
+    "id": "gmat-11",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Reading Comprehension",
+    "difficulty": "Easy",
+    "prompt": "Passage: A manufacturer adopted preventive maintenance after unplanned equipment stoppages disrupted production. What was the principal reason for the change?",
+    "choices": [
+      "To increase product prices",
+      "To reduce disruptions from equipment failures",
+      "To eliminate quality inspections",
+      "To reduce the number of employees"
+    ],
+    "answer": 1,
+    "explanation": "The passage states that unplanned stoppages disrupted production."
+  },
+  {
+    "id": "gmat-12",
+    "exam": "GMAT",
+    "section": "Verbal Reasoning",
+    "topic": "Inference",
+    "difficulty": "Medium",
+    "prompt": "Passage: A survey found that customers who used the mobile app placed orders more frequently. The report notes that frequent customers were also more likely to download the app. Which conclusion is most defensible?",
+    "choices": [
+      "The app certainly causes higher order frequency.",
+      "The relationship may reflect selection effects as well as any app effect.",
+      "No customers use the app.",
+      "The survey proves that app use reduces sales."
+    ],
+    "answer": 1,
+    "explanation": "The report identifies reverse selection as a possible explanation, so causation is not established."
+  },
+  {
+    "id": "gmat-13",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Data Sufficiency",
+    "difficulty": "Medium",
+    "prompt": "Is integer n even? (1) n² is even. (2) n is divisible by 3. Which statement is correct?",
+    "choices": [
+      "Statement 1 alone is sufficient; statement 2 alone is not.",
+      "Statement 2 alone is sufficient; statement 1 alone is not.",
+      "Both statements together are sufficient, neither alone is sufficient.",
+      "Each statement alone is sufficient.",
+      "The statements together are not sufficient."
+    ],
+    "answer": 0,
+    "explanation": "If n² is even, n must be even. Divisibility by 3 does not determine parity."
+  },
+  {
+    "id": "gmat-14",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Table Analysis",
+    "difficulty": "Easy",
+    "prompt": "A table shows quarterly sales: Q1 = 120, Q2 = 150, Q3 = 135, Q4 = 195. Which quarter had the highest sales?",
+    "choices": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "answer": 3,
+    "explanation": "Q4 has the largest value, 195."
+  },
+  {
+    "id": "gmat-15",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Graphics Interpretation",
+    "difficulty": "Medium",
+    "prompt": "A chart shows revenue rising from $2.0 million to $2.5 million. What is the percentage increase?",
+    "choices": [
+      "15%",
+      "20%",
+      "25%",
+      "30%"
+    ],
+    "answer": 2,
+    "explanation": "Increase = 0.5; 0.5/2.0 × 100 = 25%."
+  },
+  {
+    "id": "gmat-16",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Two-Part Analysis",
+    "difficulty": "Hard",
+    "prompt": "A firm must choose a plan. Plan A costs $12,000 fixed plus $4 per unit; Plan B costs $8,000 fixed plus $6 per unit. At what output are costs equal, and which plan is cheaper above that output?",
+    "choices": [
+      "1,000 units; Plan A",
+      "2,000 units; Plan A",
+      "2,000 units; Plan B",
+      "4,000 units; Plan B"
+    ],
+    "answer": 1,
+    "explanation": "Set 12,000 + 4q = 8,000 + 6q, giving q = 2,000. Above 2,000, Plan A's lower variable cost makes it cheaper."
+  },
+  {
+    "id": "gmat-17",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Multi-Source Reasoning",
+    "difficulty": "Medium",
+    "prompt": "A supplier email states delivery will take 5 days. A logistics dashboard estimates 8 days because of a port delay. Which conclusion is best supported?",
+    "choices": [
+      "The order will certainly arrive in 5 days.",
+      "The dashboard identifies a risk that may make the supplier's estimate optimistic.",
+      "The supplier has cancelled the order.",
+      "The port delay has no relevance."
+    ],
+    "answer": 1,
+    "explanation": "The two sources conflict, and the dashboard provides a reason the shorter estimate may not hold."
+  },
+  {
+    "id": "gmat-18",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Data Sufficiency",
+    "difficulty": "Hard",
+    "prompt": "Is x greater than 0? (1) x² = 9. (2) x³ = 27. Which statement is correct?",
+    "choices": [
+      "Statement 1 alone is sufficient.",
+      "Statement 2 alone is sufficient.",
+      "Together they are sufficient, but neither alone is sufficient.",
+      "Each statement alone is sufficient.",
+      "The statements together are not sufficient."
+    ],
+    "answer": 1,
+    "explanation": "x² = 9 permits x = ±3; x³ = 27 gives x = 3, which is positive."
+  },
+  {
+    "id": "gmat-19",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Table Analysis",
+    "difficulty": "Hard",
+    "prompt": "A company reports units sold and returns: Product A 500 sold/20 returned; B 400/12; C 300/18. Which product has the lowest return rate?",
+    "choices": [
+      "A",
+      "B",
+      "C",
+      "A and B are equal"
+    ],
+    "answer": 1,
+    "explanation": "Rates: A=4%, B=3%, C=6%; Product B is lowest."
+  },
+  {
+    "id": "gmat-20",
+    "exam": "GMAT",
+    "section": "Data Insights",
+    "topic": "Graphics Interpretation",
+    "difficulty": "Easy",
+    "prompt": "A line chart shows monthly users increasing from 800 to 1,000. What is the absolute increase?",
+    "choices": [
+      "100",
+      "150",
+      "200",
+      "250"
+    ],
+    "answer": 2,
+    "explanation": "Absolute increase = 1,000 - 800 = 200."
+  }
+]

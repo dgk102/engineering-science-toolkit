@@ -9,19 +9,45 @@ import pandas as pd
 import pint
 import streamlit as st
 from exam_module import render_exam_page
+from user_accounts import current_user, render_account_sidebar, render_progress_page
 
 st.set_page_config(
-    page_title="Engineering & Science Toolkit | Engineering Reference & Calculators",
+    page_title="quantest | Engineering, Science & Exam Practice",
     page_icon="📐",
     layout="wide",
     initial_sidebar_state="expanded",
-    menu_items={"About": "Engineering & Science Toolkit — an independent educational reference platform."},
+    menu_items={"About": "quantest — engineering, science and examination practice."},
 )
 
 # ----------------------------- Configuration -----------------------------
 DATA_FILE = Path(__file__).parent / "database" / "quantities.json"
 ureg = pint.UnitRegistry(autoconvert_offset_to_baseunit=True)
 Q_ = ureg.Quantity
+
+
+def evaluate_formula_expression(expression, values):
+    """Evaluate a restricted arithmetic expression with unit-aware values."""
+    tree = ast.parse(expression, mode="eval")
+    def walk(node):
+        if isinstance(node, ast.Expression): return walk(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value,(int,float)): return node.value
+        if isinstance(node, ast.Name):
+            if node.id in values: return values[node.id]
+            if node.id == "pi": return math.pi
+            raise ValueError(f"Missing input parameter: {node.id}")
+        if isinstance(node, ast.BinOp):
+            a,b=walk(node.left),walk(node.right)
+            if isinstance(node.op,ast.Add): return a+b
+            if isinstance(node.op,ast.Sub): return a-b
+            if isinstance(node.op,ast.Mult): return a*b
+            if isinstance(node.op,ast.Div): return a/b
+            if isinstance(node.op,ast.Pow): return a**b
+        if isinstance(node,ast.UnaryOp):
+            v=walk(node.operand)
+            if isinstance(node.op,ast.USub): return -v
+            if isinstance(node.op,ast.UAdd): return v
+        raise ValueError("Only +, -, ×, ÷, powers and parentheses are supported in automatic evaluation.")
+    return walk(tree)
 
 DISCIPLINE_DESCRIPTIONS = {
     "Aerospace Engineering": "Aircraft, spacecraft, flight mechanics and propulsion.",
@@ -195,8 +221,12 @@ def render_quantity(item):
 
 # Optional page query routing for direct links and browser refreshes.
 requested_page = st.query_params.get("page")
-valid_pages = ["Home", "Formula Library", "Disciplines", "Educational Articles", "Unit Converter", "Formula Calculator", "Engineering Calculators", "Dimensional Checker", "Exam Mock Tests", "About & Disclaimer"]
-if requested_page in valid_pages:
+valid_pages = ["Home", "Formula Library", "Disciplines", "Educational Articles", "Calculator", "Exam Mock Tests", "My Test Dashboard", "About & Disclaimer"]
+legacy_page_aliases = {"Unit Converter":"Calculator", "Formula Calculator":"Calculator", "Engineering Calculators":"Calculator", "Dimensional Checker":"Calculator", "My Account & Progress":"My Test Dashboard"}
+if requested_page in legacy_page_aliases:
+    st.session_state["_requested_page"] = legacy_page_aliases[requested_page]
+    del st.query_params["page"]
+elif requested_page in valid_pages:
     st.session_state["_requested_page"] = requested_page
     del st.query_params["page"]
 elif st.query_params.get("article"):
@@ -207,12 +237,11 @@ elif st.query_params.get("quantity"):
 # ----------------------------- Editorial navigation -----------------------------
 PAGE_NAMES = [
     "Home", "Formula Library", "Disciplines", "Educational Articles",
-    "Unit Converter", "Formula Calculator", "Engineering Calculators",
-    "Dimensional Checker", "Exam Mock Tests", "About & Disclaimer",
+    "Calculator", "Exam Mock Tests", "My Test Dashboard", "About & Disclaimer",
 ]
 with st.sidebar:
-    st.markdown('<div class="ed-brand">ENGINEERING<br><span>& SCIENCE</span><br>TOOLKIT</div>', unsafe_allow_html=True)
-    st.caption("A practical reference for engineering, science and learning.")
+    st.markdown('<div class="ed-brand"><span style="color:#f56a6a">quan</span><span style="color:#3d4449">Test</span></div>', unsafe_allow_html=True)
+    st.caption("Engineering · Science · Test preparation")
     st.divider()
     st.markdown("**NAVIGATION**")
     page = st.radio("Navigate", PAGE_NAMES, index=PAGE_NAMES.index(st.session_state.get("_requested_page", "Home")) if st.session_state.get("_requested_page", "Home") in PAGE_NAMES else 0, label_visibility="collapsed")
@@ -222,11 +251,13 @@ with st.sidebar:
     st.caption(f"{len(disciplines)} disciplines")
     st.caption(f"{len(df):,} quantity references")
     st.caption(f"{len(articles)} educational guides")
-    st.caption("5 exam practice banks")
+    st.caption("7 exam programmes + university entrance")
     st.divider()
     st.markdown("**QUICK ACCESS**")
-    st.markdown("[Formula Library](?page=Formula%20Library)  \n[Unit Converter](?page=Unit%20Converter)  \n[Exam Mock Tests](?page=Exam%20Mock%20Tests)")
+    st.markdown("[Formula Library](?page=Formula%20Library)  \n[Calculator](?page=Calculator)  \n[Exam Mock Tests](?page=Exam%20Mock%20Tests)")
     st.caption("Independent educational resource")
+    st.divider()
+    render_account_sidebar()
 
 
 # ----------------------------- Article detail route -----------------------------
@@ -239,7 +270,7 @@ if article_slug:
             st.query_params.clear()
             st.rerun()
     else:
-        st.markdown("### 📐 Engineering & Science Toolkit")
+        st.markdown("### **quantest**")
         if st.button("← Back to Educational Articles"):
             st.query_params.clear()
             st.rerun()
@@ -278,7 +309,7 @@ if quantity_slug:
             st.query_params.clear()
             st.rerun()
     else:
-        st.markdown("### 📐 Engineering & Science Toolkit")
+        st.markdown("### **quantest**")
         if st.button("← Back to Formula Library"):
             st.query_params.clear()
             st.rerun()
@@ -287,12 +318,13 @@ if quantity_slug:
 
 # ----------------------------- Home -----------------------------
 if page == "Home":
+    st.markdown('<div style="display:flex;justify-content:flex-end;align-items:center;margin:0 0 1.3rem;font-size:2rem;font-weight:800;letter-spacing:-.06em"><span style="color:#f56a6a">quan</span><span style="color:#3d4449">Test</span></div>',unsafe_allow_html=True)
     st.markdown(f"""
     <section class="ed-hero">
       <div>
         <div class="ed-kicker">A reference platform for curious minds</div>
-        <h1>Understand the <em>science.</em><br>Apply the engineering.</h1>
-        <p>Explore engineering quantities, formula relationships, unit conversions, practical calculators and exam preparation resources — organised in one accessible toolkit.</p>
+        <h1>Learn smarter.<br>Prepare <em>confidently.</em></h1>
+        <p>A focused platform for engineering and science references, practical calculations and structured preparation for competitive, university and English-language examinations.</p>
       </div>
       <div class="ed-hero-art">
         <div><div class="ed-kicker">Explore · Calculate · Learn</div><div class="ed-art-mark">E<span style="color:#3d4449">/</span>S</div><div class="ed-art-rule"></div><div style="font-size:.88rem;color:#687078;line-height:1.5">From fundamental physical quantities to applied engineering calculations.</div></div>
@@ -302,7 +334,7 @@ if page == "Home":
     """, unsafe_allow_html=True)
 
     stat_cols = st.columns(4)
-    stats = [(len(disciplines), "Disciplines"), (len(df), "Quantity records"), (len(articles), "Learning guides"), (5, "Exam programmes")]
+    stats = [(len(disciplines), "Disciplines"), (len(df), "Quantity records"), (len(articles), "Learning guides"), (8, "Exam categories")]
     for col, (value, label) in zip(stat_cols, stats):
         with col:
             st.markdown(f'<div class="ed-stat"><strong>{value:,}</strong><span>{label}</span></div>', unsafe_allow_html=True)
@@ -324,10 +356,10 @@ if page == "Home":
     feature_data = [
         ("REFERENCE LIBRARY", "Formula Library", "Search physical quantities, symbols, SI units, dimensions and formula relationships."),
         ("DISCIPLINES", "20 Engineering & Science Fields", "Browse a structured catalogue across engineering, applied science and physics."),
-        ("CALCULATION", "Engineering Calculators", "Solve common electrical, mechanical, structural and fluid calculations."),
-        ("UNIT SYSTEMS", "Unit Converter", "Convert compatible units and check dimensional consistency."),
+        ("CALCULATOR", "One Calculation Workspace", "Use the searchable unit converter or select from 500 formula references."),
+        ("REFERENCE", "20 Disciplines", "Explore scientific and engineering quantities across 20 subject areas."),
         ("LEARNING", "Educational Articles", "Read concise explanations, worked examples and related formula references."),
-        ("EXAM PREPARATION", "Exam Mock Tests", "Practise original GRE, LSAT, SAT, ACT and GMAT questions with explanations."),
+        ("EXAM PREPARATION", "Eight Exam Categories", "Prepare for GMAT, GRE, IELTS, PTE, Duolingo, CSS, NTS and university entrance tests."),
     ]
     for row in range(0, len(feature_data), 3):
         cols = st.columns(3)
@@ -335,12 +367,19 @@ if page == "Home":
             with col:
                 st.markdown(f'<div class="ed-card"><div class="eyebrow">{item[0]}</div><h3>{item[1]}</h3><p>{item[2]}</p></div>', unsafe_allow_html=True)
 
-    st.markdown('<div class="ed-section-title">Browse disciplines</div>', unsafe_allow_html=True)
-    discipline_cols = st.columns(2)
-    for i, field in enumerate(disciplines):
-        count = int((df["field"] == field).sum())
-        with discipline_cols[i % 2]:
-            st.markdown(f'<div class="discipline-card"><strong>{field}</strong><br><span class="small-muted">{count} quantity references</span><br><span class="small-muted">{DISCIPLINE_DESCRIPTIONS.get(field, "Browse quantities in this discipline.")}</span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="ed-section-title">Choose your examination</div>', unsafe_allow_html=True)
+    exam_tiles=[("GMAT","Business-school admissions preparation."),("GRE","Graduate admissions and academic readiness."),("IELTS","International English proficiency preparation."),("PTE","Computer-based English proficiency practice."),("Duolingo","Flexible English proficiency test preparation."),("CSS","Pakistan's competitive civil service examination."),("NTS","National Testing Service test preparation."),("University Entrance Exams","Engineering and science admission tests at Pakistani universities.")]
+    for row in range(0,len(exam_tiles),4):
+        cols=st.columns(4)
+        for col,(name,desc) in zip(cols,exam_tiles[row:row+4]):
+            with col:
+                st.markdown(f'<div class="ed-card"><div class="eyebrow">EXAM PREPARATION</div><h3>{name}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
+                if st.button('Explore '+name,key='home_exam_'+slugify(name),use_container_width=True): st.session_state['_requested_page']='Exam Mock Tests'; st.rerun()
+    st.markdown('<div class="ed-section-title">Why prepare with quantest?</div>',unsafe_allow_html=True)
+    reasons=[("Structured practice","Find exam preparation organised by examination and subject."),("Track your progress","Create an account and review your test history and scores."),("Learn from results","Review submitted answers and explanations where question formats support automated scoring."),("One learning workspace","Access engineering references, calculators and examination preparation in one place.")]
+    reason_cols=st.columns(2)
+    for i,(title,desc) in enumerate(reasons):
+        with reason_cols[i%2]: st.markdown(f'<div class="ed-card"><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
 
     st.markdown('<div class="ed-section-title">From the learning library</div>', unsafe_allow_html=True)
     article_cols = st.columns(2)
@@ -422,273 +461,135 @@ elif page == "Educational Articles":
     st.info("New articles and worked examples will be added in future content updates.")
 
 # ----------------------------- Unit Converter -----------------------------
-elif page == "Unit Converter":
-    st.title("Unit Converter")
-    st.write("Convert values between compatible units. The converter checks dimensional compatibility before conversion.")
-    value = st.number_input("Value to convert", value=1.0, format="%.10g")
-    c1, c2 = st.columns(2)
-    with c1:
-        from_unit = st.text_input("From unit", value="meter", help="Examples: m, km, kg, kW, bar, psi, degC")
-    with c2:
-        to_unit = st.text_input("To unit", value="foot", help="Enter a compatible target unit.")
-    if st.button("Convert", type="primary", key="unit_convert"):
-        try:
-            source_unit = ureg.parse_units(from_unit.strip())
-            target_unit = ureg.parse_units(to_unit.strip())
-            source_dim = source_unit.dimensionality
-            target_dim = target_unit.dimensionality
-            if source_dim != target_dim:
-                st.error(f"Incompatible dimensions: {source_dim} cannot be converted to {target_dim}.")
-            else:
-                result = Q_(value, source_unit).to(target_unit)
-                st.success(f"{value:.10g} {source_unit:~} = {result.magnitude:.10g} {target_unit:~}")
-                st.markdown("**Calculation explanation**")
-                st.write(f"The input quantity has dimensionality `{source_dim}`. The target unit has the same dimensionality, so Pint applies the appropriate scale and offset conversion.")
-        except Exception as exc:
-            st.error(f"Could not perform conversion. Check the unit spelling and value. Details: {exc}")
-
-# ----------------------------- Formula Calculator -----------------------------
-elif page == "Formula Calculator":
-    st.title("Formula Calculator")
-    st.write("Evaluate a mathematical expression using values with units. Addition and subtraction require compatible dimensions; multiplication and division combine dimensions.")
-    st.info("Use Python-style expression syntax: `V * I`, `m * a`, `0.5 * rho * v**2`. Supported operators are +, -, *, / and **. Use `sqrt(x)` for square roots.")
-    formula_presets = {
-        "Electrical power: P = V × I": "V * I",
-        "Ohm's law: V = I × R": "I * R",
-        "Kinetic energy: E = 0.5 × m × v²": "0.5 * m * v**2",
-        "Density: rho = m / volume": "m / volume",
-        "Pressure: p = F / A": "F / A",
-        "Flow rate: Q = A × v": "A * v",
-        "Mechanical power: P = torque × angular velocity": "torque * omega",
-        "Custom expression": "",
-    }
-    selected_formula = st.selectbox("Choose a formula", list(formula_presets))
-    expression = st.text_input("Formula expression", value=formula_presets[selected_formula], help="Variables must be names such as V, I, R, m, v, F, A.")
-    def safe_eval(node, values):
-        if isinstance(node, ast.Expression):
-            return safe_eval(node.body, values)
-        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
-            return node.value
-        if isinstance(node, ast.Name):
-            if node.id in values:
-                return values[node.id]
-            if node.id == "pi":
-                return math.pi
-            if node.id == "e":
-                return math.e
-            raise ValueError(f"Unknown variable: {node.id}")
-        if isinstance(node, ast.BinOp):
-            left, right = safe_eval(node.left, values), safe_eval(node.right, values)
-            if isinstance(node.op, ast.Add): return left + right
-            if isinstance(node.op, ast.Sub): return left - right
-            if isinstance(node.op, ast.Mult): return left * right
-            if isinstance(node.op, ast.Div): return left / right
-            if isinstance(node.op, ast.Pow): return left ** right
-            raise ValueError("Unsupported mathematical operator.")
-        if isinstance(node, ast.UnaryOp):
-            value = safe_eval(node.operand, values)
-            if isinstance(node.op, ast.USub): return -value
-            if isinstance(node.op, ast.UAdd): return value
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "sqrt" and len(node.args) == 1:
-            return safe_eval(node.args[0], values) ** 0.5
-        raise ValueError("Unsupported expression element. Use variables, numbers, +, -, *, /, ** and sqrt().")
-    try:
-        parsed = ast.parse(expression, mode="eval")
-        allowed_names = set()
-        for node in ast.walk(parsed):
-            if isinstance(node, ast.Name) and node.id not in {"sqrt", "pi", "e"}:
-                allowed_names.add(node.id)
-        if not expression.strip():
-            st.warning("Enter a formula expression to continue.")
-        else:
-            st.markdown("**Input variables**")
-            st.caption("Enter a numerical value and its unit for each variable. Use `dimensionless` for a pure number.")
-            values = {}
-            input_cols = st.columns(2)
-            for idx, variable in enumerate(sorted(allowed_names)):
-                with input_cols[idx % 2]:
-                    v1, v2 = st.columns([1, 1])
-                    with v1:
-                        number = st.number_input(f"{variable} value", value=1.0, key=f"formula_val_{variable}", format="%.8g")
-                    with v2:
-                        unit = st.text_input(f"{variable} unit", value="dimensionless", key=f"formula_unit_{variable}")
-                    try:
-                        values[variable] = Q_(number, ureg.parse_units(unit.strip()))
-                    except Exception as unit_error:
-                        st.error(f"Invalid unit for {variable}: {unit_error}")
-            output_unit = st.text_input("Optional result unit", value="", help="Leave blank to display the result in its calculated units.")
-            if st.button("Calculate formula", type="primary"):
-                try:
-                    result = safe_eval(parsed, values)
-                    if not isinstance(result, pint.Quantity):
-                        result = Q_(result, ureg.dimensionless)
-                    st.success(f"Result: {result:~.8g}")
-                    st.markdown("**Calculation explanation**")
-                    st.write(f"Evaluated expression: `{expression}`")
-                    st.write("Each input was represented as a unit-aware quantity. The unit library checked dimensional compatibility during arithmetic.")
-                    if output_unit.strip():
-                        target = ureg.parse_units(output_unit.strip())
-                        converted = result.to(target)
-                        st.write(f"Converted result: **{converted:~.8g}**")
-                    st.caption(f"Result dimensionality: `{result.dimensionality}`")
-                except pint.errors.DimensionalityError as exc:
-                    st.error(f"Dimensional incompatibility: {exc}")
-                except ZeroDivisionError:
-                    st.error("Division by zero is not permitted.")
-                except Exception as exc:
-                    st.error(f"Calculation could not be completed: {exc}")
-    except SyntaxError as exc:
-        st.error(f"Formula syntax error: {exc}")
-
-# ----------------------------- Engineering Calculators -----------------------------
-elif page == "Engineering Calculators":
-    st.title("Engineering Calculators")
-    st.write("A set of practical preliminary calculators. Each tool displays the governing relationship, inputs and units.")
-    calculator = st.selectbox("Select calculator", [
-        "Ohm's law",
-        "DC electrical power",
-        "Three-phase electrical power",
-        "Rectangle area",
-        "Normal stress",
-        "Fluid volumetric flow rate",
-        "Mass density",
-        "Kinetic energy",
-    ])
-    def show_result(title, equation, result, explanation, caveat=None):
-        st.success(f"{title}: {result:~.8g}")
-        st.markdown(f"**Governing relationship:** `{equation}`")
-        st.markdown("**Calculation explanation**")
-        st.write(explanation)
-        if caveat:
-            st.info(caveat)
-    if calculator == "Ohm's law":
-        st.subheader("Ohm's law")
-        st.latex(r"V = I R")
-        mode = st.radio("Calculate", ["Voltage (V)", "Current (I)", "Resistance (R)"], horizontal=True)
-        units = {"Voltage (V)": ("Current", "A", "Resistance", "ohm"),
-                 "Current (I)": ("Voltage", "V", "Resistance", "ohm"),
-                 "Resistance (R)": ("Voltage", "V", "Current", "A")}
-        first, u1, second, u2 = units[mode]
-        a = st.number_input(f"{first} ({u1})", min_value=0.0, value=2.0, key="ohm_a")
-        b = st.number_input(f"{second} ({u2})", min_value=0.0, value=5.0, key="ohm_b")
-        if st.button("Calculate", key="ohm_calc"):
-            if mode == "Voltage (V)": result = Q_(a, "A") * Q_(b, "ohm")
-            elif mode == "Current (I)":
-                if b == 0: st.error("Resistance must be greater than zero."); st.stop()
-                result = Q_(a, "V") / Q_(b, "ohm")
-            else:
-                if b == 0: st.error("Current must be greater than zero."); st.stop()
-                result = Q_(a, "V") / Q_(b, "A")
-            show_result(mode, "V = I × R", result, "Ohm's law relates voltage, current and resistance for an ohmic element under the applicable operating conditions.")
-    elif calculator == "DC electrical power":
-        st.subheader("DC electrical power")
-        st.latex(r"P = V I")
-        voltage = st.number_input("Voltage (V)", min_value=0.0, value=24.0, key="dc_v")
-        current = st.number_input("Current (A)", min_value=0.0, value=5.0, key="dc_i")
-        if st.button("Calculate", key="dc_calc"):
-            result = Q_(voltage, "V") * Q_(current, "A")
-            show_result("DC power", "P = V × I", result.to("W"), "For a DC circuit, electrical power is the product of voltage across the load and current through it.")
-    elif calculator == "Three-phase electrical power":
-        st.subheader("Three-phase real power")
-        st.latex(r"P = \\sqrt{3} V_L I_L \\cos\\phi")
-        voltage = st.number_input("Line-to-line voltage (V)", min_value=0.0, value=400.0, key="3ph_v")
-        current = st.number_input("Line current (A)", min_value=0.0, value=10.0, key="3ph_i")
-        pf = st.number_input("Power factor (0 to 1)", min_value=0.0, max_value=1.0, value=0.9, key="3ph_pf")
-        if st.button("Calculate", key="3ph_calc"):
-            result = math.sqrt(3) * Q_(voltage, "V") * Q_(current, "A") * pf
-            show_result("Three-phase real power", "P = √3 × V_L × I_L × power factor", result.to("kW"), "Uses balanced three-phase conditions and line-to-line voltage with line current.", "Assumes a balanced sinusoidal system. For distorted waveforms or unbalanced loads, use an appropriate power calculation.")
-    elif calculator == "Rectangle area":
-        st.subheader("Rectangle area")
-        st.latex(r"A = L W")
-        length = st.number_input("Length (m)", min_value=0.0, value=10.0, key="rect_l")
-        width = st.number_input("Width (m)", min_value=0.0, value=5.0, key="rect_w")
-        if st.button("Calculate", key="rect_calc"):
-            result = Q_(length, "m") * Q_(width, "m")
-            show_result("Rectangle area", "A = L × W", result.to("m^2"), "Area is calculated by multiplying the perpendicular length and width.")
-    elif calculator == "Normal stress":
-        st.subheader("Average normal stress")
-        st.latex(r"\\sigma = \\frac{F}{A}")
-        force = st.number_input("Axial force (N)", min_value=0.0, value=10000.0, key="stress_f")
-        area = st.number_input("Cross-sectional area (mm²)", min_value=0.0, value=100.0, key="stress_a")
-        if st.button("Calculate", key="stress_calc"):
-            if area <= 0: st.error("Area must be greater than zero.")
-            else:
-                result = Q_(force, "N") / Q_(area, "mm^2")
-                show_result("Average normal stress", "σ = F / A", result.to("MPa"), "Average axial stress is the applied axial force divided by the resisting cross-sectional area.", "This is an average-stress calculation; it does not check buckling, stress concentrations, fatigue, material capacity or design-code requirements.")
-    elif calculator == "Fluid volumetric flow rate":
-        st.subheader("Volumetric flow rate")
-        st.latex(r"Q = A v")
-        area = st.number_input("Flow area (m²)", min_value=0.0, value=0.05, key="flow_a")
-        velocity = st.number_input("Average flow velocity (m/s)", min_value=0.0, value=2.0, key="flow_v")
-        if st.button("Calculate", key="flow_calc"):
-            result = Q_(area, "m^2") * Q_(velocity, "m/s")
-            show_result("Volumetric flow rate", "Q = A × v", result.to("L/s"), "Volumetric flow rate equals the cross-sectional flow area multiplied by average velocity.", "Assumes the supplied velocity represents the cross-sectional average and the flow is appropriately described by this one-dimensional relation.")
-    elif calculator == "Mass density":
-        st.subheader("Mass density")
-        st.latex(r"\\rho = \\frac{m}{V}")
-        mass = st.number_input("Mass (kg)", min_value=0.0, value=100.0, key="density_m")
-        volume = st.number_input("Volume (m³)", min_value=0.0, value=0.05, key="density_v")
-        if st.button("Calculate", key="density_calc"):
-            if volume <= 0: st.error("Volume must be greater than zero.")
-            else:
-                result = Q_(mass, "kg") / Q_(volume, "m^3")
-                show_result("Mass density", "ρ = m / V", result.to("kg/m^3"), "Density is mass divided by the volume occupied.")
-    elif calculator == "Kinetic energy":
-        st.subheader("Translational kinetic energy")
-        st.latex(r"E_k = \\frac{1}{2} m v^2")
-        mass = st.number_input("Mass (kg)", min_value=0.0, value=10.0, key="kin_m")
-        velocity = st.number_input("Speed (m/s)", min_value=0.0, value=3.0, key="kin_v")
-        if st.button("Calculate", key="kin_calc"):
-            result = 0.5 * Q_(mass, "kg") * Q_(velocity, "m/s") ** 2
-            show_result("Kinetic energy", "Eₖ = ½ m v²", result.to("J"), "Translational kinetic energy depends on mass and the square of speed.")
-
-# ----------------------------- Dimensional Checker -----------------------------
-elif page == "Dimensional Checker":
-    st.title("Dimensional Compatibility Checker")
-    st.write("Check whether two units have compatible physical dimensions, or inspect the dimensionality of a unit.")
-    mode = st.radio("Check type", ["Compare two units", "Inspect one unit"], horizontal=True)
-    if mode == "Compare two units":
-        c1, c2 = st.columns(2)
-        with c1:
-            unit_a = st.text_input("First unit", value="newton")
-        with c2:
-            unit_b = st.text_input("Second unit", value="kg*m/s^2")
-        if st.button("Check compatibility", type="primary", key="dim_compare"):
+elif page == "Calculator":
+    st.title("Calculator")
+    st.write("Convert units or calculate engineering quantities using the searchable reference library.")
+    tile1, tile2 = st.columns(2)
+    with tile1:
+        st.markdown('<div class="ed-card"><div class="eyebrow">UNIT SYSTEMS</div><h3>Unit Converter</h3><p>Search and convert across SI, imperial and other supported units.</p></div>',unsafe_allow_html=True)
+    with tile2:
+        st.markdown('<div class="ed-card"><div class="eyebrow">FORMULA ENGINE</div><h3>Formula Calculator</h3><p>Select from 500 formula references and enter the required parameters.</p></div>',unsafe_allow_html=True)
+    tool=st.radio("Select calculator",["Unit Converter","Formula Calculator"],horizontal=True,label_visibility="collapsed",key="calculator_tool")
+    st.divider()
+    if tool == "Unit Converter":
+        st.subheader("Unit Converter")
+        st.caption("Both unit selectors are searchable. Select compatible units to convert.")
+        all_units=sorted({str(x) for x in ureg._units.keys()})
+        # Common aliases are included to make common choices easier to discover.
+        preferred=["meter","kilometer","centimeter","millimeter","foot","inch","mile","yard","kilogram","gram","pound","second","minute","hour","kelvin","degC","degF","ampere","volt","kilovolt","ohm","watt","kilowatt","megawatt","joule","kilojoule","pascal","kilopascal","bar","psi","liter","milliliter","meter ** 3","liter / second","meter / second"]
+        all_units=sorted(set(all_units+preferred),key=str.casefold)
+        c1,c2=st.columns(2)
+        with c1: from_unit=st.selectbox("From unit",all_units,index=all_units.index("meter") if "meter" in all_units else 0,key="uc_from")
+        with c2: to_unit=st.selectbox("To unit",all_units,index=all_units.index("foot") if "foot" in all_units else 0,key="uc_to")
+        value=st.number_input("Value",value=1.0,format="%.10g",key="uc_value")
+        if st.button("Convert units",type="primary",key="uc_convert"):
             try:
-                ua, ub = ureg.parse_units(unit_a.strip()), ureg.parse_units(unit_b.strip())
-                da, db = ua.dimensionality, ub.dimensionality
-                st.write(f"First dimensionality: `{da}`")
-                st.write(f"Second dimensionality: `{db}`")
-                if da == db:
-                    st.success("Dimensionally compatible. A value expressed in the first unit can be converted to the second unit.")
-                    try:
-                        st.write(f"Conversion factor: 1 {ua:~} = {Q_(1, ua).to(ub).magnitude:.10g} {ub:~}")
-                    except Exception:
-                        st.caption("The units are dimensionally compatible, but a direct conversion may require additional context.")
-                else:
-                    st.error("Dimensionally incompatible. These units cannot be directly converted.")
-            except Exception as exc:
-                st.error(f"Invalid unit expression: {exc}")
+                result=Q_(value,ureg.parse_units(from_unit)).to(ureg.parse_units(to_unit))
+                st.success(f"{value:.10g} {from_unit} = {result.magnitude:.10g} {to_unit}")
+                st.caption(f"Dimensionality: {ureg.parse_units(from_unit).dimensionality}")
+            except pint.errors.DimensionalityError:
+                st.error("These units have incompatible dimensions and cannot be converted directly.")
+            except Exception as exc: st.error(f"Conversion failed: {exc}")
     else:
-        unit = st.text_input("Unit expression", value="kg*m/s^2")
-        if st.button("Inspect dimensions", type="primary", key="dim_inspect"):
-            try:
-                parsed_unit = ureg.parse_units(unit.strip())
-                st.success(f"Unit: {parsed_unit:~}")
-                st.write(f"Dimensionality: `{parsed_unit.dimensionality}`")
-                st.write(f"SI base-unit representation: `{Q_(1, parsed_unit).to_base_units():~.8g}`")
-            except Exception as exc:
-                st.error(f"Invalid unit expression: {exc}")
+        st.subheader("Formula Calculator")
+        st.caption("Browse all 500 formula records. The selected reference and its notes remain visible alongside the input panel.")
+        options=list(range(len(df)))
+        selected_idx=st.selectbox("Select a formula (search by typing its name, symbol or field)",options,format_func=lambda i:f"{df.iloc[i]['field']} · {df.iloc[i]['name']} ({df.iloc[i]['symbol']}) — {df.iloc[i]['formula']}",key="fc_formula")
+        item=df.iloc[selected_idx].to_dict()
+        left,right=st.columns([1.45,1],gap="large")
+        with right:
+            st.markdown("### Formula reference")
+            st.markdown(f"**{item['name']}** · {item['field']}")
+            st.markdown(f"**Formula:** `{item['formula']}`")
+            st.markdown(f"**SI unit:** `{item['si_unit'] or 'Not specified'}`")
+            st.markdown(f"**Dimensions:** `{item['dimension'] or 'Not specified'}`")
+            st.info(item['notes'] or "No additional notes are available for this reference.")
+        with left:
+            st.markdown("### Enter parameters")
+            # Infer candidate input symbols from the right-hand side of the first equality.
+            raw=item['formula'].split(';')[0]
+            rhs=raw.split('=',1)[1] if '=' in raw else ''
+            tokens=re.findall(r'[A-Za-z][A-Za-z0-9_]*|rho|omega|theta|sigma|lambda|phi|pi',rhs)
+            stop={'cos','sin','tan','sqrt','log','exp','otherwise','measured','see','the','quantity','definition','and','or','by','for','of','to','with','applicable','discipline','standard','single','universal','formula'}
+            variables=[]
+            for token in tokens:
+                if token.lower() not in stop and token not in variables and token.lower() not in {'pi'}: variables.append(token)
+            variables=variables[:6]
+            if not variables:
+                st.warning("This formula record does not contain a directly calculable expression. Use the formula reference and notes as guidance, or choose another formula.")
+            else:
+                st.caption("Enter each parameter and its unit. Addition and subtraction require compatible dimensions; multiplication, division and powers propagate dimensions.")
+                vals={}; cols=st.columns(2)
+                for j,var in enumerate(variables):
+                    with cols[j%2]:
+                        number=st.number_input(f"{var} value",value=1.0,key=f"qf_val_{selected_idx}_{var}")
+                        unit=st.text_input(f"{var} unit",value="dimensionless",key=f"qf_unit_{selected_idx}_{var}")
+                        try: vals[var]=Q_(number,ureg.parse_units(unit))
+                        except Exception as exc: st.error(f"Invalid unit for {var}: {exc}")
+                expression=(rhs.replace("×","*").replace("÷","/").replace("·","*")
+                    .replace("²","**2").replace("³","**3").replace("−","-").strip())
+                expression=re.sub(r"\bcos\b|\bsin\b|\btan\b", "", expression)
+                expression=st.text_input("Calculation expression (editable)",value=expression,key=f"qf_expr_{selected_idx}",help="The expression is prefilled from the selected formula where possible. You can correct notation before calculating.")
+                if st.button("Calculate formula",type="primary",key=f"qf_check_{selected_idx}"):
+                    try:
+                        result=evaluate_formula_expression(expression,vals)
+                        if not isinstance(result,pint.Quantity): result=Q_(result,ureg.dimensionless)
+                        st.success(f"Calculated result: {result:~.8g}")
+                        st.caption(f"Calculated dimensionality: {result.dimensionality}")
+                    except Exception as exc:
+                        st.error(f"This formula could not be evaluated automatically: {exc}")
+                        st.info("Check the expression and parameter symbols. Some records describe multiple cases or require context-specific assumptions.")
+        with st.expander("Additional engineering calculators and dimensional checker"):
+            quick_tool=st.selectbox("Select an additional tool",["Ohm's law","DC electrical power","Three-phase real power","Rectangle area","Average normal stress","Volumetric flow rate","Mass density","Kinetic energy","Dimensional compatibility check"],key="quick_engineering_tool")
+            if quick_tool == "Ohm's law":
+                current=st.number_input("Current (A)",value=5.0,key="quick_ohm_i"); resistance=st.number_input("Resistance (Ω)",value=10.0,key="quick_ohm_r")
+                if st.button("Calculate voltage",key="quick_ohm_go"): st.success(f"Voltage = {current*resistance:.6g} V")
+            elif quick_tool == "DC electrical power":
+                voltage=st.number_input("Voltage (V)",value=24.0,key="quick_dc_v"); current=st.number_input("Current (A)",value=5.0,key="quick_dc_i")
+                if st.button("Calculate DC power",key="quick_dc_go"): st.success(f"Power = {voltage*current:.6g} W")
+            elif quick_tool == "Three-phase real power":
+                voltage=st.number_input("Line voltage (V)",value=400.0,key="quick_3p_v"); current=st.number_input("Line current (A)",value=10.0,key="quick_3p_i"); pf=st.number_input("Power factor",min_value=0.0,max_value=1.0,value=0.9,key="quick_3p_pf")
+                if st.button("Calculate three-phase power",key="quick_3p_go"): st.success(f"Real power = {math.sqrt(3)*voltage*current*pf/1000:.6g} kW (balanced system assumption)")
+            elif quick_tool == "Rectangle area":
+                length=st.number_input("Length (m)",value=10.0,key="quick_rect_l"); width=st.number_input("Width (m)",value=5.0,key="quick_rect_w")
+                if st.button("Calculate area",key="quick_rect_go"): st.success(f"Area = {length*width:.6g} m²")
+            elif quick_tool == "Average normal stress":
+                force=st.number_input("Axial force (N)",value=10000.0,key="quick_stress_f"); area=st.number_input("Area (mm²)",min_value=0.000001,value=100.0,key="quick_stress_a")
+                if st.button("Calculate stress",key="quick_stress_go"): st.success(f"Average stress = {force/area:.6g} MPa")
+            elif quick_tool == "Volumetric flow rate":
+                area=st.number_input("Flow area (m²)",value=0.05,key="quick_flow_a"); velocity=st.number_input("Average velocity (m/s)",value=2.0,key="quick_flow_v")
+                if st.button("Calculate flow rate",key="quick_flow_go"): st.success(f"Flow rate = {area*velocity:.6g} m³/s")
+            elif quick_tool == "Mass density":
+                mass=st.number_input("Mass (kg)",value=100.0,key="quick_density_m"); volume=st.number_input("Volume (m³)",min_value=0.000001,value=0.05,key="quick_density_v")
+                if st.button("Calculate density",key="quick_density_go"): st.success(f"Density = {mass/volume:.6g} kg/m³")
+            elif quick_tool == "Kinetic energy":
+                mass=st.number_input("Mass (kg)",value=10.0,key="quick_ke_m"); velocity=st.number_input("Speed (m/s)",value=3.0,key="quick_ke_v")
+                if st.button("Calculate kinetic energy",key="quick_ke_go"): st.success(f"Kinetic energy = {0.5*mass*velocity**2:.6g} J")
+            else:
+                ca,cb=st.columns(2)
+                with ca: unit_a=st.text_input("First unit",value="newton",key="quick_dim_a")
+                with cb: unit_b=st.text_input("Second unit",value="kg*m/s^2",key="quick_dim_b")
+                if st.button("Check dimensional compatibility",key="quick_dim_go"):
+                    try:
+                        ua,ub=ureg.parse_units(unit_a),ureg.parse_units(unit_b)
+                        if ua.dimensionality == ub.dimensionality: st.success(f"Compatible dimensions: {ua.dimensionality}")
+                        else: st.error(f"Incompatible dimensions: {ua.dimensionality} versus {ub.dimensionality}")
+                    except Exception as exc: st.error(f"Invalid unit expression: {exc}")
+    st.markdown('<div class="ed-callout"><strong>Engineering note.</strong> Formula records are educational references and may be simplified or context-dependent. Verify equations and assumptions before professional use.</div>',unsafe_allow_html=True)
 
 # ----------------------------- Exam Mock Tests -----------------------------
 elif page == "Exam Mock Tests":
-    render_exam_page()
+    render_exam_page(user=current_user())
+
+# ----------------------------- Account & Progress -----------------------------
+elif page == "My Test Dashboard":
+    render_progress_page()
 
 # ----------------------------- About -----------------------------
 elif page == "About & Disclaimer":
-    st.title("About Engineering & Science Toolkit")
+    st.title("About quantest")
     st.write(
-        "Engineering & Science Toolkit is an educational reference application for "
+        "quantest is an educational reference application for "
         "scientific and engineering quantities, formula relationships, SI units and unit conversions."
     )
     st.subheader("What is included?")
@@ -697,7 +598,8 @@ elif page == "About & Disclaimer":
         "- 20 science and engineering disciplines.\n"
         "- Individual quantity reference pages.\n"
         "- Unit conversion using the Pint Python library.\n"
-        "- Original GRE, LSAT, SAT, ACT and GMAT practice question sets."
+        "- Separate question banks for GMAT, GRE, IELTS, PTE, Duolingo, CSS, NTS and Pakistani university entrance exams.\n"
+        "- User accounts with personal profiles and private saved exam history and progress."
     )
     st.subheader("Feedback and corrections")
     st.write("For corrections, content suggestions or reports of broken links, open an issue in the GitHub repository hosting this website. Please include the page name, the issue found and an authoritative source where possible.")
@@ -718,7 +620,7 @@ elif page == "About & Disclaimer":
 # ----------------------------- Editorial footer -----------------------------
 st.markdown("""
 <div class="ed-footer">
-  <strong>ENGINEERING &amp; SCIENCE TOOLKIT</strong><br>
+  <strong>quantest</strong><br>
   Independent educational reference platform. Verify all technical information before professional use.<br><br>
   Design adapted from <a href="https://html5up.net/editorial" target="_blank" rel="noopener">Editorial by HTML5 UP</a> · Licensed under <a href="https://html5up.net/license" target="_blank" rel="noopener">CCA 3.0</a>.<br>
   © Engineering &amp; Science Toolkit. All rights reserved for original content.

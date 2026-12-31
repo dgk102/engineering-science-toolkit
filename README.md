@@ -1,55 +1,35 @@
-# Engineering & Science Toolkit — Editorial Edition
+# QUANTEST — Engineering, Science & Test Preparation
 
-A Streamlit-based engineering and science reference platform with a minimalist editorial interface adapted from **Editorial by HTML5 UP**.
+A Streamlit educational platform with an Editorial-inspired interface.
 
-## Included sections
-- Editorial-style homepage and navigation
-- Searchable formula and quantity library (20 disciplines; source database contains 500 records)
-- Individual quantity reference pages
-- Discipline directory
-- Educational articles and worked examples
-- Unit converter with dimensional compatibility checks
-- Unit-aware formula calculator
-- Engineering calculators: Ohm's law, DC power, three-phase power, rectangle area, normal stress, flow rate, density and kinetic energy
-- Dimensional compatibility checker
-- Exam practice for GRE, LSAT, SAT, ACT and GMAT (100 original starter questions)
-- About and engineering disclaimer
+## Features
+- Home page with exam discovery tiles and QUANTEST branding.
+- Formula library with 500 quantity records across 20 disciplines.
+- Educational articles and worked examples.
+- Unified Calculator page with searchable unit selectors and a 500-record formula selector.
+- Account registration with personal profile fields and optional profile picture.
+- Account-only exam practice and private test history dashboard.
+- Separate question-bank JSON file for each supported exam and each listed university.
 
-## Run locally
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+## Supported examinations
+GMAT, GRE, IELTS, PTE, Duolingo English Test, CSS, NTS, and University Entrance Exams (NUST, NED, UET Lahore, GIKI, PIEAS, FAST-NUCES, COMSATS and Other University).
 
-## Deploy to Streamlit Community Cloud
-1. Upload the **contents** of this folder to the root of your GitHub repository.
-2. Connect the repository to Streamlit Community Cloud.
-3. Set the main file path to `app.py`.
-4. Deploy.
+The GMAT and GRE starter banks contain original multiple-choice practice questions. Other question-bank files are intentionally empty and ready for your future content. IELTS/PTE/Duolingo writing and speaking formats require constructed-response workflows before they can be automatically scored.
 
-## Project structure
-```text
-engineering_science_toolkit/
-├── app.py
-├── exam_module.py
-├── requirements.txt
-├── .streamlit/config.toml
-├── database/quantities.json
-├── content/articles.json
-├── content/exams/question_bank.json
-├── content/exams/EXAM_FORMAT_NOTES.md
-├── seo/
-└── HTML5UP_LICENSE.txt
-```
+## Run/deploy
+- Main file: `app.py`
+- Python dependencies: `requirements.txt`
+- Streamlit Community Cloud is supported.
+- Follow `ACCOUNT_SETUP_GUIDE.md` and run `supabase_setup.sql` to enable accounts, profile storage and private test history.
+- See `content/exams/QUESTION_BANK_GUIDE.md` to add questions without mixing exams.
 
-## Design and attribution
-The interface is an adaptation of **Editorial by HTML5 UP** (https://html5up.net/editorial). The template is licensed under Creative Commons Attribution 3.0. The original license text is included in `HTML5UP_LICENSE.txt`, and attribution is provided in the application footer. The Streamlit interface recreates the template's editorial layout and styling; it does not run the template's original JavaScript navigation.
+## Content files
+- `database/quantities.json`: 500 formula/quantity reference records.
+- `content/articles.json`: educational articles.
+- `content/exams/*.json`: separate exam question banks.
+- `content/exams/university_entrance/*.json`: separate university question banks.
 
-## Exam practice limitations
-Question banks contain original educational practice questions. Each exam currently has 20 starter questions, so timed tests are short sample simulations rather than full-length official mock exams. Scores are raw practice scores, not official or predictive scaled scores. Exam names are trademarks of their respective owners; this application is not affiliated with ETS, LSAC, College Board, ACT or GMAC.
+## Disclaimer
+This is an independent educational resource and is not affiliated with the examination owners or universities. Formula references may be simplified or context-dependent. Verify technical information before professional use.
 
-## SEO notes
-The app uses descriptive page headings, introductory copy and internal links. Streamlit Community Cloud has limitations around per-page HTML metadata and serving custom root-level `sitemap.xml` and `robots.txt` files. The files in `seo/` are preparation assets and are not automatically served at the domain root. Do not submit a sitemap URL until the deployment actually serves it.
-
-## Engineering disclaimer
-This is an educational and preliminary reference application. Formula database relationships have not all been independently validated. Calculators use simplified relationships and do not replace detailed design calculations, safety reviews, manufacturer data or applicable standards. Verify equations, assumptions, units, boundary conditions and design-code requirements before professional use.
+Design adapted from Editorial by HTML5 UP: https://html5up.net/editorial (CCA 3.0 license; see `HTML5UP_LICENSE.txt` and `TEMPLATE_ATTRIBUTION.md`).

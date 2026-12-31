@@ -11,3 +11,7 @@
 9. Wait for the app to redeploy, then test every navigation item, calculators, formula links, article links and exam submission.
 
 Keep `requirements.txt` as supplied. No new Python package is required for the Editorial redesign.
+
+
+## Configure user accounts
+After deploying the updated code, follow `ACCOUNT_SETUP_GUIDE.md`: create a Supabase project, run `supabase_setup.sql`, enable email authentication, and add `[supabase]` URL and anon key to Streamlit Community Cloud Secrets. Never commit the service-role key or `secrets.toml`.
